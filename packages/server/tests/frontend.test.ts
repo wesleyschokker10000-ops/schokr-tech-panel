@@ -7,7 +7,7 @@ import { registerApiForwards, registerFrontend } from '../lib/frontend';
 import type { AppEnv } from '../lib/hono-env';
 
 const dir = await mkdtemp(join(tmpdir(), 'altare-frontend-'));
-await writeFile(join(dir, 'index.html'), '<!doctype html><title>Altare dashboard</title>');
+await writeFile(join(dir, 'index.html'), '<!doctype html><title>Nexus-Schokr dashboard</title>');
 afterAll(() => rm(dir, { recursive: true, force: true }));
 const app = new Hono<AppEnv>();
 const api = new Hono<AppEnv>();
@@ -22,7 +22,7 @@ describe('admin document routing', () => {
       const response = await app.request(path, { headers: { Accept: 'text/html,application/xhtml+xml' } });
       expect(response.status).toBe(200);
       expect(response.headers.get('Content-Type')).toContain('text/html');
-      expect(await response.text()).toContain('Altare dashboard');
+      expect(await response.text()).toContain('Nexus-Schokr dashboard');
     }
   });
 

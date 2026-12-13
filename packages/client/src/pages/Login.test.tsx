@@ -9,7 +9,7 @@ vi.mock('@/providers/AuthProvider', () => ({
 }));
 vi.mock('@/providers/AppProvider', () => ({
   useApp: () => ({ config: { cap: { enabled: false } } }),
-  useProduct: () => ({ profile: 'practice-hub', branding: { name: 'Praktijk-Hub ICT' }, features: {} }),
+  useProduct: () => ({ profile: 'practice-hub', branding: { name: 'Nexus-Schokr' }, features: {} }),
 }));
 vi.mock('@/components/ui/Alert', () => ({ useAlert: () => ({ notify: vi.fn() }) }));
 let root: Root | undefined;
@@ -35,20 +35,20 @@ it('keeps the real login form synchronized with direct navigation, Back, and For
     root!.render(<RouterProvider router={router} />);
   });
   const heading = () => container.querySelector('h1')!.textContent;
-  expect(heading()).toBe('Log in to Praktijk-Hub ICT');
+  expect(heading()).toBe('Log in to Nexus-Schokr');
   await act(async () => {
     await router.navigate('/register');
   });
-  expect(heading()).toBe('Create your Praktijk-Hub ICT account');
+  expect(heading()).toBe('Create your Nexus-Schokr account');
   expect(container.querySelector('input[type=email]')).not.toBeNull();
   await act(async () => {
     await router.navigate(-1);
   });
-  expect(heading()).toBe('Log in to Praktijk-Hub ICT');
+  expect(heading()).toBe('Log in to Nexus-Schokr');
   await act(async () => {
     await router.navigate(1);
   });
-  expect(heading()).toBe('Create your Praktijk-Hub ICT account');
+  expect(heading()).toBe('Create your Nexus-Schokr account');
 });
 it('preserves referral and return paths when switching forms', async () => {
   const router = createMemoryRouter(
@@ -72,5 +72,5 @@ it('preserves referral and return paths when switching forms', async () => {
   expect(router.state.location.pathname).toBe('/register');
   expect(new URLSearchParams(router.state.location.search).get('ref')).toBe('INVITE');
   expect(new URLSearchParams(router.state.location.search).get('from')).toBe('/dashboard');
-  expect(container.querySelector('h1')!.textContent).toBe('Create your Praktijk-Hub ICT account');
+  expect(container.querySelector('h1')!.textContent).toBe('Create your Nexus-Schokr account');
 });

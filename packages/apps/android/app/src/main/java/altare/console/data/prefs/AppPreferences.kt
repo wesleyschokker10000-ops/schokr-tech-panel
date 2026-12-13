@@ -27,7 +27,7 @@ class AppPreferences(private val context: Context) {
     val token: Flow<String?> = context.dataStore.data.map { it[Keys.TOKEN] }
     val userId: Flow<String?> = context.dataStore.data.map { it[Keys.USER_ID] }
     val activeTenantId: Flow<String?> = context.dataStore.data.map { it[Keys.ACTIVE_TENANT] }
-    // Material You off by default — fall back to the Altare brand palette unless the user opts in.
+    // Material You off by default — fall back to the Nexus-Schokr brand palette unless the user opts in.
     val dynamicColor: Flow<Boolean> = context.dataStore.data.map { it[Keys.DYNAMIC_COLOR] ?: false }
 
     suspend fun setBaseUrl(value: String) = context.dataStore.edit { it[Keys.BASE_URL] = value }

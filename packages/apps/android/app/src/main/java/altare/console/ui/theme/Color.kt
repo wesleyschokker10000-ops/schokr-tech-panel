@@ -2,7 +2,7 @@ package altare.console.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// Altare console palette — a monochrome neutral scheme mirroring the web console
+// Nexus-Schokr console palette — a monochrome neutral scheme mirroring the web console
 // (Tailwind `neutral` ramp): near-black/near-white primaries, neutral surfaces, a
 // blue accent for links, and red for errors. Used unless the user opts in to
 // Material You dynamic color. Tailwind ramp for reference:

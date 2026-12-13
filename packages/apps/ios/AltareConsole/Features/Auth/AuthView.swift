@@ -24,7 +24,7 @@ struct AuthView: View {
                     Spacer(minLength: 40)
                     BrandMark(size: 44)
                     VStack(spacing: 6) {
-                        Text(mode == .login ? "Log in to Altare" : "Create your Altare account")
+                        Text(mode == .login ? "Log in to Nexus-Schokr" : "Create your Nexus-Schokr account")
                             .font(.title2.weight(.semibold))
                             .multilineTextAlignment(.center)
                         Text(mode == .login ? "Welcome back. Enter your details to continue." : "Get started in a few seconds.")

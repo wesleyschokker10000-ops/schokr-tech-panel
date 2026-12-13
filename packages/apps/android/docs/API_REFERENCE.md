@@ -1,6 +1,6 @@
-# Altare / Heliactyl Panel — Android Client API Reference
+# Nexus-Schokr / Schokr-Panel Panel — Android Client API Reference
 
-Definitive integration reference for building a native Android (Kotlin + Jetpack Compose + Material 3) client against the Altare/Heliactyl game-server hosting panel.
+Definitive integration reference for building a native Android (Kotlin + Jetpack Compose + Material 3) client against the Nexus-Schokr/Schokr-Panel game-server hosting panel.
 
 ---
 
@@ -108,7 +108,7 @@ Always returns 200, even if not authenticated. On the client: clear the stored t
 - `GET /api/auth/discord/callback?code=&state=` (public) → 302 redirect to `https://altare.sh/account?discord_linked=true`. The mobile client should intercept the redirect/deep-link and then re-fetch `/api/user/me`.
 - `GET /api/auth/discord/login` → always 403 (disabled by design).
 
-**Altare OAuth 2.0 (this panel acting as an OIDC provider — relevant only if your app is also an OAuth client of Altare, e.g. "Sign in with Altare"):**
+**Nexus-Schokr OAuth 2.0 (this panel acting as an OIDC provider — relevant only if your app is also an OAuth client of Nexus-Schokr, e.g. "Sign in with Nexus-Schokr"):**
 
 - `GET /api/auth/altare/.well-known/openid-configuration` (public) → OIDC discovery doc.
 - `GET /api/auth/altare/authorize` (authed; redirects to `/login?from=...` if not) — params `response_type=code`, `client_id`, `redirect_uri` (must exactly match configured `redirectUris`), `state?`, `scope?` (default `openid profile email`), `code_challenge?`, `code_challenge_method?` (`S256` default, or `plain`). → 302 to `{redirect_uri}?code=&state=`. Code valid 5 minutes.
@@ -116,7 +116,7 @@ Always returns 200, even if not authenticated. On the client: clear the stored t
 - `GET /api/auth/altare/userinfo` (Bearer or cookie) → `{ sub, email, preferred_username, name, avatar_url }`.
 - `GET /api/auth/altare/openapi.json`, `GET /api/auth/altare/docs` — machine/human docs.
 
-Scopes: `openid`, `profile`, `email`. PKCE: S256 and plain supported. For a native Android app implementing "Sign in with Altare," use **authorization code + PKCE (S256)** with a public client (no secret).
+Scopes: `openid`, `profile`, `email`. PKCE: S256 and plain supported. For a native Android app implementing "Sign in with Nexus-Schokr," use **authorization code + PKCE (S256)** with a public client (no secret).
 
 ### 1.12 Error response convention
 
@@ -308,7 +308,7 @@ Conventions: all paths shown with the `/api` prefix (root-forwarded aliases with
 | GET | `/api/auth/discord/callback` | public | `?code&state` | 302 redirect |
 | GET | `/api/auth/discord/login` | public | – | 403 (disabled) |
 
-### 5.2 Altare OAuth provider (`/api/auth/altare/*`)
+### 5.2 Nexus-Schokr OAuth provider (`/api/auth/altare/*`)
 
 | Method | Path                                                | Auth                        | Notes                                                                                                                                                       |
 | ------ | --------------------------------------------------- | --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -774,7 +774,7 @@ Build in this order. Each screen lists the powering endpoints. Use the `access.p
 
 14. **Gated features can fail with 403.** Check the response message: membership, a specific permission, Discord linking, or a reviewed account restriction may be required. The abuse scanner records review signals and does not reset balances or lock accounts. Surface the server message and offer the relevant recovery action.
 
-15. **Presigned file/backup URLs are absolute and unauthenticated.** `files/download`, `files/uploads/url`, and `backups/{id}/download` return a `url` pointing directly at Wings/object storage. Fetch it with a plain client (do not attach the Altare Bearer header); it may be on a different host (CORS/cert considerations apply to that host too).
+15. **Presigned file/backup URLs are absolute and unauthenticated.** `files/download`, `files/uploads/url`, and `backups/{id}/download` return a `url` pointing directly at Wings/object storage. Fetch it with a plain client (do not attach the Nexus-Schokr Bearer header); it may be on a different host (CORS/cert considerations apply to that host too).
 
 16. **Rate limits.** Login 10/60s/IP, register 5/3600s/IP, password change 5/900s/user, billing checkout 10/h/tenant + 8/10min/IP. Handle 429 with the server's retry messaging and a client-side cooldown UI.
 

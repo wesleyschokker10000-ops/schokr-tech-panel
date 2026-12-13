@@ -8,7 +8,7 @@ export const CONSUMER_FEATURES = ['afk', 'dailyRewards', 'referrals', 'halloween
 export type ConsumerFeature = (typeof CONSUMER_FEATURES)[number];
 
 export const PRACTICE_HUB_BRANDING: ProductBranding = {
-  name: 'Praktijk-Hub ICT',
+  name: 'Nexus-Schokr',
   logoUrl: null,
   accentColor: '#0f766e',
   supportEmail: null,
@@ -30,7 +30,7 @@ export function productConfig(cfg: Pick<ServerConfig, 'product'> | undefined): P
   const raw = cfg?.product;
   const profile = raw?.profile === 'practice-hub' ? 'practice-hub' : 'heliactyl';
   const branding: ProductBranding = {
-    ...(profile === 'practice-hub' ? PRACTICE_HUB_BRANDING : { name: 'Heliactyl Next' }),
+    ...(profile === 'practice-hub' ? PRACTICE_HUB_BRANDING : { name: 'Schokr-Panel' }),
     ...raw?.branding,
   };
   const defaults: Record<ConsumerFeature, boolean> = {

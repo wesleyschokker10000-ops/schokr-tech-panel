@@ -7,13 +7,13 @@ struct APIError: Error, LocalizedError {
     var isUnauthorized: Bool { status == 401 }
 }
 
-/// Single async/await client for the Altare panel REST API.
+/// Single async/await client for the Nexus-Schokr panel REST API.
 /// Token is read from the Keychain on each request, so login/logout just
 /// update the Keychain and every subsequent call picks it up.
 final class APIClient {
     static let shared = APIClient()
 
-    /// The official Altare panel (mirrors the Android client).
+    /// The official Nexus-Schokr panel (mirrors the Android client).
     let baseURL = URL(string: "https://altare.gg/")!
     private let session: URLSession
     private let decoder = JSONDecoder()
@@ -91,7 +91,7 @@ final class APIClient {
         } catch let error as APIError {
             throw error
         } catch {
-            throw APIError(status: -1, message: "Can't reach Altare. Check your connection.")
+            throw APIError(status: -1, message: "Can't reach Nexus-Schokr. Check your connection.")
         }
     }
 

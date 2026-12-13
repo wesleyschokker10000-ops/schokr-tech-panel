@@ -8,7 +8,7 @@ import { formatTag, identiconUrl, loadProfileUser, mePayload, parseTag } from '.
 
 const manifest: ModuleManifest = {
   name: 'User',
-  author: 'Heliactyl',
+  author: 'Schokr-Panel',
   targetVersion: '20.11.118',
   description: 'User profile routes',
   dependencies: ['Core'],

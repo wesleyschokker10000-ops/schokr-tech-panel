@@ -176,7 +176,7 @@ struct SecondaryButton: View {
 // MARK: - Inputs
 
 /// Pill-shaped neutral text field, matching the web console's rounded inputs.
-struct AltareFieldStyle: ViewModifier {
+struct NexusSchokrFieldStyle: ViewModifier {
     func body(content: Content) -> some View {
         content
             .padding(.vertical, 13)
@@ -188,7 +188,7 @@ struct AltareFieldStyle: ViewModifier {
 
 extension View {
     /// Apply to a single-line TextField/SecureField for the console pill input look.
-    func altareField() -> some View { modifier(AltareFieldStyle()) }
+    func altareField() -> some View { modifier(NexusSchokrFieldStyle()) }
 }
 
 // MARK: - Misc

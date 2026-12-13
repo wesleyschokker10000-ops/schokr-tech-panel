@@ -1,6 +1,6 @@
 # Release convention
 
-The application is Heliactyl Next. The versioning baseline is **20.11.0**; the root `package.json` holds the current release version.
+The application is Schokr-Panel. The versioning baseline is **20.11.0**; the root `package.json` holds the current release version.
 
 The current release codename is **Copper Point**, stored in the root manifest's `codename` field. Retain it across patch releases until the user requests a new codename.
 

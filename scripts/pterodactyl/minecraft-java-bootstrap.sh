@@ -1,4 +1,4 @@
-# Altare adaptive Java installer
+# Nexus-Schokr adaptive Java installer
 # The install container starts on Java 25. Older Minecraft installers use a
 # matching temporary JDK; nothing is added to the server's persistent files.
 command -v curl >/dev/null || { apt-get update && apt-get install -y curl ca-certificates; } || exit 1
@@ -29,4 +29,4 @@ if [[ "$ALTARE_JAVA_VERSION" != 25 ]]; then
     export PATH="$JAVA_HOME/bin:$PATH"
 fi
 java -version || exit 1
-# Altare adaptive Java installer end
+# Nexus-Schokr adaptive Java installer end

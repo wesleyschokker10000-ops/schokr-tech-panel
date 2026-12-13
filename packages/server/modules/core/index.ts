@@ -8,7 +8,7 @@ import { publicProduct } from '../../lib/product';
 
 const manifest: ModuleManifest = {
   name: 'Core',
-  author: 'Heliactyl',
+  author: 'Schokr-Panel',
   targetVersion: '20.11.118',
   description: 'Core health and info routes',
 };

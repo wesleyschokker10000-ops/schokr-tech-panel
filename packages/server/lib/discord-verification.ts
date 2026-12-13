@@ -56,7 +56,7 @@ export async function requireDiscordVerified(
 
   const inGuild = await isDiscordGuildMember(discordId, cfg);
   if (!inGuild) {
-    return { ok: false, error: 'You must be in the Altare Discord server to use referrals' };
+    return { ok: false, error: 'You must be in the Nexus-Schokr Discord server to use referrals' };
   }
 
   return { ok: true, discordId };

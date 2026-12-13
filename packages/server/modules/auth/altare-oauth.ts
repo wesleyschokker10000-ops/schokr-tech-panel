@@ -4,7 +4,7 @@ import type { Context } from 'hono';
 import type { AppEnv } from '../../lib/hono-env';
 import { readSessionCookie } from './routes/cookies';
 
-type AltareOAuthClient = {
+type NexusSchokrOAuthClient = {
   clientId: string;
   clientSecret?: string;
   redirectUris: string[];
@@ -22,7 +22,7 @@ type AuthCodeRecord = {
 };
 
 /** Raw (unvalidated) client entry as it appears in config.yml under oauth.altare.clients. */
-type AltareOAuthClientConfig = {
+type NexusSchokrOAuthClientConfig = {
   clientId?: unknown;
   clientSecret?: unknown;
   redirectUris?: unknown[];
@@ -30,9 +30,9 @@ type AltareOAuthClientConfig = {
 };
 
 /** Shape of the `oauth.altare` block in config.yml (diverges from the generic OAuthProviderConfig). */
-type AltareOAuthSettings = {
+type NexusSchokrOAuthSettings = {
   enabled?: boolean;
-  clients?: AltareOAuthClientConfig[];
+  clients?: NexusSchokrOAuthClientConfig[];
 };
 
 /** OAuth 2.0 token endpoint request body (json or form-encoded; values unvalidated). */
@@ -50,7 +50,7 @@ interface UserInfoRow {
 
 const router = new Hono<AppEnv>();
 
-const DOCS_MD = `# Sign in with Altare
+const DOCS_MD = `# Sign in with Nexus-Schokr
 
 Base URL: \`https://api.altare.sh/api/auth/altare\`
 
@@ -73,7 +73,7 @@ oauth:
 GET /api/auth/altare/authorize?response_type=code&client_id=my-app&redirect_uri=https%3A%2F%2Fapp.example.com%2Fauth%2Fcallback&scope=openid%20profile%20email&state=xyz&code_challenge=...&code_challenge_method=S256
 \`\`\`
 
-If user is not signed in, they are redirected to Altare login first.
+If user is not signed in, they are redirected to Nexus-Schokr login first.
 
 ## 3) Exchange code for token
 
@@ -94,9 +94,9 @@ curl https://api.altare.sh/api/auth/altare/userinfo \\
 const OPENAPI_DOC: Record<string, unknown> = {
   openapi: '3.0.3',
   info: {
-    title: 'Altare Sign-In API',
+    title: 'Nexus-Schokr Sign-In API',
     version: '1.0.0',
-    description: 'OAuth 2.0 authorization-code + PKCE for Sign in with Altare.',
+    description: 'OAuth 2.0 authorization-code + PKCE for Sign in with Nexus-Schokr.',
   },
   servers: [{ url: 'https://api.altare.sh/api/auth/altare' }],
   components: {
@@ -162,7 +162,7 @@ const OPENAPI_DOC: Record<string, unknown> = {
     },
     '/userinfo': {
       get: {
-        summary: 'Fetch Altare user profile',
+        summary: 'Fetch Nexus-Schokr user profile',
         security: [{ bearerAuth: [] }],
         responses: { '200': { description: 'User profile' }, '401': { description: 'Unauthorized' } },
       },
@@ -172,16 +172,16 @@ const OPENAPI_DOC: Record<string, unknown> = {
   },
 };
 
-function getAltareSettings(cfg: AppEnv['Variables']['config']): AltareOAuthSettings | undefined {
+function getNexusSchokrSettings(cfg: AppEnv['Variables']['config']): NexusSchokrOAuthSettings | undefined {
   // The altare entry in config.yml does not follow the generic OAuthProviderConfig shape.
   return cfg?.oauth?.altare;
 }
 
-function getClients(cfg: AppEnv['Variables']['config']): AltareOAuthClient[] {
-  const arr = getAltareSettings(cfg)?.clients;
+function getClients(cfg: AppEnv['Variables']['config']): NexusSchokrOAuthClient[] {
+  const arr = getNexusSchokrSettings(cfg)?.clients;
   if (!Array.isArray(arr)) return [];
   return arr
-    .map((raw): AltareOAuthClient => ({
+    .map((raw): NexusSchokrOAuthClient => ({
       clientId: String(raw?.clientId || '').trim(),
       clientSecret: raw?.clientSecret ? String(raw.clientSecret) : undefined,
       redirectUris: Array.isArray(raw?.redirectUris) ? raw.redirectUris.map((u) => String(u)).filter(Boolean) : [],
@@ -236,8 +236,8 @@ router.get('/docs', (c) => {
 router.get('/authorize', async (c) => {
   const cfg = c.get('config');
   const clients = getClients(cfg);
-  if (getAltareSettings(cfg)?.enabled === false) return c.json({ error: 'Altare OAuth disabled' }, 400);
-  if (!clients.length) return c.json({ error: 'No Altare OAuth clients configured' }, 503);
+  if (getNexusSchokrSettings(cfg)?.enabled === false) return c.json({ error: 'Nexus-Schokr OAuth disabled' }, 400);
+  if (!clients.length) return c.json({ error: 'No Nexus-Schokr OAuth clients configured' }, 503);
 
   const url = new URL(c.req.url);
   const responseType = String(url.searchParams.get('response_type') || '');
@@ -284,7 +284,7 @@ router.get('/authorize', async (c) => {
 router.post('/token', async (c) => {
   const cfg = c.get('config');
   const clients = getClients(cfg);
-  if (getAltareSettings(cfg)?.enabled === false) return c.json({ error: 'Altare OAuth disabled' }, 400);
+  if (getNexusSchokrSettings(cfg)?.enabled === false) return c.json({ error: 'Nexus-Schokr OAuth disabled' }, 400);
 
   const contentType = c.req.header('content-type') || '';
   const body = (

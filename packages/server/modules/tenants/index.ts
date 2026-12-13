@@ -41,7 +41,7 @@ router.use('/tenants/:tenantId/wallet', async (c, next) => {
 // [manifest] Metadata for the Tenants module.
 export const manifest: ModuleManifest = {
   name: 'Tenants',
-  author: 'Heliactyl',
+  author: 'Schokr-Panel',
   targetVersion: '20.11.118',
   description: 'Tenant management routes',
 };

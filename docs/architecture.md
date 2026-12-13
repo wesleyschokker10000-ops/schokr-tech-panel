@@ -1,6 +1,6 @@
 # Architecture and reliability
 
-Altare is a Bun workspace coordinated by Turborepo. The web app, API, shared contracts, and economy policy
+Nexus-Schokr is a Bun workspace coordinated by Turborepo. The web app, API, shared contracts, and economy policy
 have separate packages. The package names retain `@heliactyl/*` for compatibility with existing imports.
 
 | Package            | Responsibility                                                           | Verification                                                                |
@@ -169,7 +169,7 @@ individual production incidents.
   [webhook verification](https://docs.stripe.com/events/manage-webhook-endpoints): browser redirects alone are
   insufficient for delivery. Signed events and duplicate-safe fulfillment provide recovery after disconnects.
 - [Stripe idempotency](https://docs.stripe.com/api/idempotent_requests): bind a retry key to the original input.
-  Altare uses a durable local fingerprint and result for its own financial operations.
+  Nexus-Schokr uses a durable local fingerprint and result for its own financial operations.
 - [React effect lifecycle](https://react.dev/reference/react/useEffect): connection setup needs matching cleanup
   and protection against stale asynchronous completions. Strict Mode tests exercise this explicitly.
 - [Browser language preferences](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/languages): choose a

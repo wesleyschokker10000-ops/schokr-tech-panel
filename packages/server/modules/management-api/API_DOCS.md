@@ -1,6 +1,6 @@
 # Credits Management API Documentation
 
-The Heliactyl Next 11 Management API provides external access to credit management operations. All requests require Bearer token authentication using an API key configured in `config.yml`.
+The Schokr-Panel 11 Management API provides external access to credit management operations. All requests require Bearer token authentication using an API key configured in `config.yml`.
 
 ## Configuration
 

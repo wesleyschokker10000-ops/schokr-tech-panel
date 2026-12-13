@@ -4,7 +4,7 @@
  * Hermetic: the Discord API base URL is hardcoded to https://discord.com/api
  * in lib/oauth/discord.ts (it is NOT configurable), so this suite wraps the
  * network-guard fetch and rewrites discord.com/api requests onto a loopback
- * Bun.serve fake IdP (token + userinfo + guild-member endpoints). The Altare
+ * Bun.serve fake IdP (token + userinfo + guild-member endpoints). The Nexus-Schokr
  * OAuth provider is fully config-driven (oauth.altare.clients) and is driven
  * end-to-end through the real HTTP routes. The app is booted via createApp
  * directly because makeTestConfig overwrites any `oauth` override.
@@ -168,7 +168,7 @@ type DiscordStateRecord = {
   createdAt: number;
 };
 
-type AltareCodeRecord = {
+type NexusSchokrCodeRecord = {
   userId: string;
   clientId: string;
   redirectUri: string;
@@ -451,7 +451,7 @@ describe('altare oauth provider (modules/auth/altare-oauth.ts)', () => {
     const docs = await fetcher(new Request('http://test.local/api/auth/altare/docs'));
     expect(docs.status).toBe(200);
     expect(docs.headers.get('content-type')).toContain('text/markdown');
-    expect(await docs.text()).toContain('# Sign in with Altare');
+    expect(await docs.text()).toContain('# Sign in with Nexus-Schokr');
 
     const openapi = await fetcher(new Request('http://test.local/api/auth/altare/openapi.json'));
     expect(openapi.status).toBe(200);
@@ -514,7 +514,7 @@ describe('altare oauth provider (modules/auth/altare-oauth.ts)', () => {
     expect(location.origin + location.pathname).toBe(ALTARE_CONF_CLIENT.redirectUris[0]);
     expect(location.searchParams.get('state')).toBe('state-xyz');
 
-    const record = await boot.redis.getJSON<AltareCodeRecord>(boot.redis.buildKey('oauth', 'altare', 'code', code));
+    const record = await boot.redis.getJSON<NexusSchokrCodeRecord>(boot.redis.buildKey('oauth', 'altare', 'code', code));
     expect(record?.userId).toBe(userId);
     expect(record?.clientId).toBe(ALTARE_CONF_CLIENT.clientId);
     expect(record?.redirectUri).toBe(ALTARE_CONF_CLIENT.redirectUris[0]);
@@ -715,7 +715,7 @@ describe('altare oauth provider (modules/auth/altare-oauth.ts)', () => {
       ),
     );
     expect(authorize.status).toBe(400);
-    expect(((await authorize.json()) as { error: string }).error).toBe('Altare OAuth disabled');
+    expect(((await authorize.json()) as { error: string }).error).toBe('Nexus-Schokr OAuth disabled');
 
     const tokenRes = await disabledBoot.app.fetch(
       new Request('http://test.local/api/auth/altare/token', {
@@ -724,7 +724,7 @@ describe('altare oauth provider (modules/auth/altare-oauth.ts)', () => {
       }),
     );
     expect(tokenRes.status).toBe(400);
-    expect(((await tokenRes.json()) as { error: string }).error).toBe('Altare OAuth disabled');
+    expect(((await tokenRes.json()) as { error: string }).error).toBe('Nexus-Schokr OAuth disabled');
   });
 
   test('authorize is 503 when no clients are configured', async () => {
@@ -734,6 +734,6 @@ describe('altare oauth provider (modules/auth/altare-oauth.ts)', () => {
       ),
     );
     expect(res.status).toBe(503);
-    expect(((await res.json()) as { error: string }).error).toBe('No Altare OAuth clients configured');
+    expect(((await res.json()) as { error: string }).error).toBe('No Nexus-Schokr OAuth clients configured');
   });
 });

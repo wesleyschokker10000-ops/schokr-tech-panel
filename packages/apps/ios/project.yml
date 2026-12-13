@@ -1,4 +1,4 @@
-name: AltareConsole
+name: Nexus-SchokrConsole
 options:
   bundleIdPrefix: console.altare
   deploymentTarget:
@@ -13,19 +13,19 @@ settings:
     ENABLE_USER_SCRIPT_SANDBOXING: YES
     GENERATE_INFOPLIST_FILE: NO
 targets:
-  AltareConsole:
+  Nexus-SchokrConsole:
     type: application
     platform: iOS
     deploymentTarget: '26.0'
     sources:
-      - path: AltareConsole
+      - path: Nexus-SchokrConsole
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: console.altare
-        PRODUCT_NAME: Altare
+        PRODUCT_NAME: Nexus-Schokr
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
-        INFOPLIST_FILE: AltareConsole/Info.plist
+        INFOPLIST_FILE: Nexus-SchokrConsole/Info.plist
         TARGETED_DEVICE_FAMILY: '1,2'
         CODE_SIGN_STYLE: Automatic
         SWIFT_EMIT_LOC_STRINGS: YES

@@ -12,7 +12,7 @@ import altare.console.data.session.SessionManager
 import java.util.concurrent.TimeUnit
 
 /**
- * Owns the JSON config, the OkHttp clients, and a cached [AltareApi] bound to
+ * Owns the JSON config, the OkHttp clients, and a cached [NexusSchokrApi] bound to
  * the current panel base URL. The Retrofit instance is rebuilt transparently
  * whenever the base URL changes (e.g. logging into a different panel).
  */
@@ -58,7 +58,7 @@ class ApiProvider(
 
     /**
      * Bare client for presigned upload/download URLs. These point directly at
-     * Wings/object storage on another host, so it must NOT carry the Altare
+     * Wings/object storage on another host, so it must NOT carry the Nexus-Schokr
      * Bearer header; large files get no write/call timeout.
      */
     val uploadClient: OkHttpClient = OkHttpClient.Builder()
@@ -71,9 +71,9 @@ class ApiProvider(
     private val converterFactory = json.asConverterFactory("application/json".toMediaType())
 
     @Volatile private var cachedBase: String? = null
-    @Volatile private var cachedApi: AltareApi? = null
+    @Volatile private var cachedApi: NexusSchokrApi? = null
 
-    fun api(): AltareApi {
+    fun api(): NexusSchokrApi {
         val base = session.requireBaseUrl()
         val current = cachedApi
         if (current != null && base == cachedBase) return current
@@ -82,7 +82,7 @@ class ApiProvider(
             .client(restClient)
             .addConverterFactory(converterFactory)
             .build()
-            .create(AltareApi::class.java)
+            .create(NexusSchokrApi::class.java)
         cachedApi = api
         cachedBase = base
         return api

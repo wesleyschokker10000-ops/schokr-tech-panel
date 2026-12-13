@@ -3,7 +3,7 @@
   "version": "20.11.118",
   "private": true,
   "license": "LicenseRef-FOSL",
-  "author": "Altare, Inc.",
+  "author": "Nexus-Schokr, Inc.",
   "workspaces": [
     "packages/*"
   ],

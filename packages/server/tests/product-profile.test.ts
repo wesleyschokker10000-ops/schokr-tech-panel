@@ -5,7 +5,7 @@ import { productConfig, productFeature, publicProduct } from '../lib/product';
 const practiceHub = {
   product: {
     profile: 'practice-hub',
-    branding: { name: 'Praktijk-Hub ICT', accentColor: '#0f766e' },
+    branding: { name: 'Nexus-Schokr', accentColor: '#0f766e' },
   },
 } as ServerConfig;
 
@@ -36,7 +36,7 @@ describe('product profile', () => {
 
   test('public product exposes branding but no secrets', () => {
     const published = publicProduct(practiceHub);
-    expect(published.branding.name).toBe('Praktijk-Hub ICT');
+    expect(published.branding.name).toBe('Nexus-Schokr');
     expect(published).not.toHaveProperty('app');
     expect(JSON.stringify(published)).not.toContain('secret');
   });

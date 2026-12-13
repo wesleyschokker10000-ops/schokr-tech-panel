@@ -20,5 +20,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "AltareConsole"
+rootProject.name = "Nexus-SchokrConsole"
 include(":app")

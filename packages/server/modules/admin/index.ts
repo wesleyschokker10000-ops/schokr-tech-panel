@@ -68,7 +68,7 @@ export interface AdminEggListRow {
 
 const manifest: ModuleManifest = {
   name: 'Admin',
-  author: 'Heliactyl',
+  author: 'Schokr-Panel',
   targetVersion: '20.11.118',
   description: 'Admin-only routes',
   dependencies: ['Auth'],
@@ -263,12 +263,12 @@ router.post('/jobs/reconcile/run', async (c) => {
     const panelServers = await ptero.fetchAllServers();
     const ours = (await client`SELECT id, tenantId, pteroServerId FROM servers`) as ReconcileServerRow[];
 
-    // Check for servers in Heliactyl DB that don't exist on the panel (drift)
+    // Check for servers in Schokr-Panel DB that don't exist on the panel (drift)
     const panelIds = new Set(panelServers.map((s) => s.id));
     const drifts: string[] = [];
     for (const s of ours) if (!panelIds.has(s.pteroServerId)) drifts.push(s.id);
 
-    // Check for servers on the panel that aren't in Heliactyl DB (orphaned)
+    // Check for servers on the panel that aren't in Schokr-Panel DB (orphaned)
     const ourIds = new Set(ours.map((s) => s.pteroServerId));
     const orphaned: OrphanedPanelServer[] = [];
     for (const s of panelServers) {

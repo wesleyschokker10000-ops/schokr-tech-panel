@@ -16,7 +16,7 @@ export async function catalog<T>(path: string, body?: unknown): Promise<T> {
   if (old && Date.now() - old.at < 120_000) return old.value as T;
   const response = await fetch(root + path, {
     method: body ? 'POST' : 'GET',
-    headers: { 'User-Agent': 'Altare/Heliactyl-Next (support@altare.gg)', 'Content-Type': 'application/json' },
+    headers: { 'User-Agent': 'Nexus-Schokr/Schokr-Panel-Next (support@altare.gg)', 'Content-Type': 'application/json' },
     ...(body ? { body: JSON.stringify(body) } : {}),
     redirect: 'error',
     signal: AbortSignal.timeout(12_000),

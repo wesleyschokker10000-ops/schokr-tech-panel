@@ -59,7 +59,7 @@ fun DiscordLinkGate(
         ) {
             Image(
                 painter = painterResource(id = R.drawable.altare_logo),
-                contentDescription = "Altare",
+                contentDescription = "Nexus-Schokr",
                 colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.onBackground),
                 modifier = Modifier.size(44.dp),
             )

@@ -16,7 +16,7 @@
   "startup": "go run {{GO_ENTRY}}",
   "config": {
     "files": "{}",
-    "startup": "{\"done\": \"Altare Go application ready\"}",
+    "startup": "{\"done\": \"Nexus-Schokr Go application ready\"}",
     "logs": "{}",
     "stop": "^C"
   },
@@ -24,7 +24,7 @@
     "installation": {
       "container": "alpine:3.22",
       "entrypoint": "sh",
-      "script": "#!/bin/ash\nset -eu\nmkdir -p /mnt/server\ncd /mnt/server\n# Preserve uploaded applications during reinstalls.\nif [ ! -f go.mod ] && [ -z \"$(find . -maxdepth 1 -name '*.go' -print -quit)\" ]; then\ncat > go.mod <<'MODULE'\nmodule altare-app\n\ngo 1.25.0\nMODULE\ncat > main.go <<'SOURCE'\npackage main\n\nimport (\n    \"fmt\"\n    \"os\"\n    \"os/signal\"\n    \"syscall\"\n)\n\nfunc main() {\n    fmt.Println(\"Altare Go application ready\")\n    stop := make(chan os.Signal, 1)\n    signal.Notify(stop, os.Interrupt, syscall.SIGTERM)\n    <-stop\n}\nSOURCE\nfi\n"
+      "script": "#!/bin/ash\nset -eu\nmkdir -p /mnt/server\ncd /mnt/server\n# Preserve uploaded applications during reinstalls.\nif [ ! -f go.mod ] && [ -z \"$(find . -maxdepth 1 -name '*.go' -print -quit)\" ]; then\ncat > go.mod <<'MODULE'\nmodule altare-app\n\ngo 1.25.0\nMODULE\ncat > main.go <<'SOURCE'\npackage main\n\nimport (\n    \"fmt\"\n    \"os\"\n    \"os/signal\"\n    \"syscall\"\n)\n\nfunc main() {\n    fmt.Println(\"Nexus-Schokr Go application ready\")\n    stop := make(chan os.Signal, 1)\n    signal.Notify(stop, os.Interrupt, syscall.SIGTERM)\n    <-stop\n}\nSOURCE\nfi\n"
     }
   },
   "variables": [

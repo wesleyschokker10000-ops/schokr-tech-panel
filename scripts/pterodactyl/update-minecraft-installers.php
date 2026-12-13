@@ -14,7 +14,7 @@ foreach ($eggs as $egg) $backup[$egg->id] = $egg->only($fields);
 file_put_contents('/tmp/altare-minecraft-installers-before.json', json_encode($backup, JSON_PRETTY_PRINT));
 foreach ($eggs as $egg) {
     $script = str_replace("\r\n", "\n", $egg->script_install);
-    $script = preg_replace('/# Altare adaptive Java installer\n.*?# Altare adaptive Java installer end\n/s', '', $script);
+    $script = preg_replace('/# Nexus-Schokr adaptive Java installer\n.*?# Nexus-Schokr adaptive Java installer end\n/s', '', $script);
     $script = preg_replace('/^#![^\n]*\n/', '', $script);
     $script = str_replace(['openjdk-17-jdk', ' curl xq '], ['', ' curl '], $script);
     if (stripos($egg->name, 'NeoForge') !== false) {

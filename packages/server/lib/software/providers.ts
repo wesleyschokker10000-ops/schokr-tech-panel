@@ -7,7 +7,7 @@ async function source(url: string) {
   const old = cache.get(url);
   if (old && Date.now() - old.at < 300_000) return old.data;
   const r = await fetch(url, {
-    headers: { 'User-Agent': 'Altare/Heliactyl-Next (support@altare.gg)' },
+    headers: { 'User-Agent': 'Nexus-Schokr/Schokr-Panel-Next (support@altare.gg)' },
     redirect: 'error',
     signal: AbortSignal.timeout(12_000),
   });

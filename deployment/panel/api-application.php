@@ -88,8 +88,8 @@ Route::group(['prefix' => '/servers'], function () {
     Route::post('/{server:id}/suspend', [Application\Servers\ServerManagementController::class, 'suspend'])->name('api.application.servers.suspend');
     Route::post('/{server:id}/unsuspend', [Application\Servers\ServerManagementController::class, 'unsuspend'])->name('api.application.servers.unsuspend');
     Route::post('/{server:id}/reinstall', [Application\Servers\ServerManagementController::class, 'reinstall'])->name('api.application.servers.reinstall');
-    Route::post('/{server:id}/altare-transfer', [Application\Servers\AltareServerTransferController::class, 'transfer'])->name('api.application.servers.altare-transfer');
-    Route::post('/{server:id}/altare-transfer/cancel', [Application\Servers\AltareServerTransferController::class, 'cancel'])->name('api.application.servers.altare-transfer.cancel');
+    Route::post('/{server:id}/altare-transfer', [Application\Servers\Nexus-SchokrServerTransferController::class, 'transfer'])->name('api.application.servers.altare-transfer');
+    Route::post('/{server:id}/altare-transfer/cancel', [Application\Servers\Nexus-SchokrServerTransferController::class, 'cancel'])->name('api.application.servers.altare-transfer.cancel');
 
     Route::delete('/{server:id}', [Application\Servers\ServerController::class, 'delete']);
     Route::delete('/{server:id}/{force?}', [Application\Servers\ServerController::class, 'delete']);

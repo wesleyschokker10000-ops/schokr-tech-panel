@@ -69,10 +69,10 @@ private val LightColors = lightColorScheme(
 )
 
 @Composable
-fun AltareTheme(
+fun NexusSchokrTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     // Material You dynamic color (Android 12+). Off by default so the app wears the
-    // Altare brand palette — the same neutral scheme the web console uses — instead
+    // Nexus-Schokr brand palette — the same neutral scheme the web console uses — instead
     // of the device wallpaper colors. Callers can opt in by passing dynamicColor = true.
     dynamicColor: Boolean = false,
     content: @Composable () -> Unit,
@@ -87,7 +87,7 @@ fun AltareTheme(
     }
     MaterialTheme(
         colorScheme = colorScheme,
-        typography = AltareTypography,
+        typography = NexusSchokrTypography,
         content = content,
     )
 }

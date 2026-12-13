@@ -466,7 +466,7 @@ describe('referral claim awards', () => {
     const res = await claimReferral(outsideGuild.token, referrer.code);
     expect(res.status).toBe(403);
     const json = (await res.json()) as ErrorResponse;
-    expect(json.error).toBe('You must be in the Altare Discord server to use referrals');
+    expect(json.error).toBe('You must be in the Nexus-Schokr Discord server to use referrals');
   });
 
   test('referrer must be Discord verified for the claim to succeed', async () => {

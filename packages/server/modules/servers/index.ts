@@ -133,7 +133,7 @@ router.use('/:tenantId/servers', async (c, next) => {
 
 export const manifest = {
   name: 'Servers',
-  author: 'Heliactyl',
+  author: 'Schokr-Panel',
   targetVersion: '20.11.118',
   description: 'Tenant-scoped server management routes',
 } as const;

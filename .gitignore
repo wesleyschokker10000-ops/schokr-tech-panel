@@ -1,3 +1,4 @@
+LICENSE
 node_modules/
 **/node_modules/
 dist/
@@ -20,4 +21,3 @@ coverage/
 *.tsbuildinfo
 packages/server/native/**/target/
 packages/server/native/lib/
-

@@ -85,7 +85,7 @@ const AppContext = createContext<AppContextValue | undefined>(undefined);
 /** Branding shown before `/config.json` resolves. The server always overrides it. */
 const DEFAULT_PRODUCT: ProductRuntime = {
   profile: 'practice-hub',
-  branding: { name: 'Praktijk-Hub ICT', logoUrl: null, accentColor: '#0f766e' },
+  branding: { name: 'Nexus-Schokr', logoUrl: null, accentColor: '#0f766e' },
   features: { afk: false, dailyRewards: false, referrals: false, halloween: false, staking: false, savings: false },
 };
 

@@ -46,7 +46,7 @@ class LoginViewModel(
         if (!s.canSubmit || s.loading) return
         _ui.update { it.copy(loading = true, error = null) }
         viewModelScope.launch {
-            // The app always targets the official Altare panel.
+            // The app always targets the official Nexus-Schokr panel.
             session.setBaseUrl(SessionManager.DEFAULT_BASE_URL)
             val result = if (s.registerMode) {
                 auth.register(

@@ -1,7 +1,7 @@
-// Heliactyl Next unified types
+// Schokr-Panel unified types
 
 export interface AppMetadata {
-  name: string; // e.g., "Heliactyl Next"
+  name: string; // e.g., "Schokr-Panel"
   version: string; // e.g., "20.11.0"
 }
 
@@ -218,7 +218,7 @@ export interface AuditLogRecord {
   actorUsername?: string | null;
 }
 
-// ===== Heliactyl Pterodactyl/Tenant Types =====
+// ===== Schokr-Panel Pterodactyl/Tenant Types =====
 
 export interface PackageResources {
   memoryMb: number; // MB

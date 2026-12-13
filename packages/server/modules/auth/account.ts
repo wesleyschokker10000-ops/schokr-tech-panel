@@ -222,7 +222,7 @@ router.post('/convert', async (c: Context<AppEnv>) => {
   return c.json({ ok: true });
 });
 
-// Delete Heliactyl account (only if no tenants)
+// Delete Schokr-Panel account (only if no tenants)
 router.delete('/delete', async (c: Context<AppEnv>) => {
   const { client } = c.get('db');
   const sessions = c.get('sessions');

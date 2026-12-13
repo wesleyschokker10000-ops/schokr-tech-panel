@@ -32,7 +32,7 @@ for (const name of readdirSync(modules)) {
   const updated = original.replace(`targetVersion: '${current}'`, `targetVersion: '${next}'`);
   if (updated !== original) updates.set(file, updated);
 }
-console.log(`Heliactyl Next ${current} → ${next}`);
+console.log(`Schokr-Panel ${current} → ${next}`);
 if (!process.argv.includes('--dry-run')) {
   for (const [file, contents] of updates) writeFileSync(file, contents);
   const result = spawnSync(process.execPath, ['install', '--lockfile-only', '--ignore-scripts'], {

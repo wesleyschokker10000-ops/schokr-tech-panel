@@ -17,7 +17,7 @@ vi.mock('@/providers/DataCacheProvider', () => ({
 }));
 vi.mock('@/hooks/useRecentPages', () => ({ useRecentPages: () => ({ recent: [] }) }));
 vi.mock('@/providers/AppProvider', () => ({
-  useProduct: () => ({ profile: 'heliactyl', branding: { name: 'Heliactyl Next' }, features: {} }),
+  useProduct: () => ({ profile: 'heliactyl', branding: { name: 'Schokr-Panel' }, features: {} }),
 }));
 vi.mock('@/api/client', () => ({ useApi: () => ({ billing: { entitlements } }) }));
 vi.mock('@/components/PlusUpgrade', () => ({

@@ -3,7 +3,7 @@
 # ============================================================
 
 app:
-  name: "Praktijk-Hub ICT"
+  name: "Schokr-Panel"
   version: "20.11.118"
 
 # -----------------------------------------------------------
@@ -15,7 +15,7 @@ app:
 product:
   profile: "practice-hub"
   branding:
-    name: "Praktijk-Hub ICT"
+    name: "Nexus-Schokr"
     logoUrl: null
     accentColor: "#0f766e"
     supportEmail: null

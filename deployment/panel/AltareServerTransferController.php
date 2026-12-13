@@ -13,7 +13,7 @@ use Pterodactyl\Http\Controllers\Admin\Servers\ServerTransferController;
 use Pterodactyl\Http\Controllers\Api\Application\ApplicationApiController;
 use Pterodactyl\Http\Requests\Api\Application\Servers\TransferServerRequest;
 
-class AltareServerTransferController extends ApplicationApiController
+class Nexus-SchokrServerTransferController extends ApplicationApiController
 {
     // Let Wings stop the stream and report failure through its normal callback,
     // which releases destination allocations and preserves the source files.

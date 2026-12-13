@@ -15,7 +15,7 @@ import altare.console.data.repository.TenantRepository
 import altare.console.data.session.SessionManager
 
 /**
- * Manual dependency graph for the app, constructed once by [altare.console.AltareApp].
+ * Manual dependency graph for the app, constructed once by [altare.console.NexusSchokrApp].
  *
  * Hand-rolled instead of Hilt/Dagger: the graph is small, the build stays free
  * of annotation processors, and every dependency is trivially fakeable in

@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct AltareConsoleApp: App {
+struct NexusSchokrConsoleApp: App {
     @State private var app = AppModel()
 
     var body: some Scene {
@@ -55,16 +55,16 @@ struct SplashView: View {
     }
 }
 
-/// The Altare mark — the brand logo, tinted to the foreground so it adapts to light/dark.
+/// The Nexus-Schokr mark — the brand logo, tinted to the foreground so it adapts to light/dark.
 struct BrandMark: View {
     var size: CGFloat = 44
     var body: some View {
-        Image("AltareLogo")
+        Image("NexusSchokrLogo")
             .renderingMode(.template)
             .resizable()
             .scaledToFit()
             .frame(width: size, height: size)
             .foregroundStyle(.primary)
-            .accessibilityLabel("Altare")
+            .accessibilityLabel("Nexus-Schokr")
     }
 }

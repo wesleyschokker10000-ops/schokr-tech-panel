@@ -38,7 +38,7 @@ class SessionManager(
 
     init {
         scope.launch {
-            // Default to the official Altare API; persisted value (e.g. a custom
+            // Default to the official Nexus-Schokr API; persisted value (e.g. a custom
             // self-hosted panel) takes precedence when present.
             _baseUrl.value = prefs.baseUrl.first() ?: normalizeBaseUrl(DEFAULT_BASE_URL)
             _token.value = prefs.token.first()
@@ -86,7 +86,7 @@ class SessionManager(
     fun requireBaseUrl(): String = _baseUrl.value?.takeIf { it.isNotBlank() } ?: throw NoBaseUrlException()
 
     companion object {
-        /** The official Altare panel the app targets. */
+        /** The official Nexus-Schokr panel the app targets. */
         const val DEFAULT_BASE_URL = "https://hosting.altare.gg"
 
         /**

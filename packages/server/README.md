@@ -1,6 +1,6 @@
 # @heliactyl/server
 
-Hono API for Heliactyl Next, running on Bun. `index.ts` exports `createApp()`, which loads config, migrates
+Hono API for Schokr-Panel, running on Bun. `index.ts` exports `createApp()`, which loads config, migrates
 the database, wires services (sessions, audit, Pterodactyl client, crypto, SSE/console relay), registers
 modules on an API sub-app mounted at `/api`, and optionally serves the built client from `../client/dist`.
 
@@ -13,7 +13,7 @@ Feature areas live in `modules/*`. `lib/modules.ts` auto-discovers them at start
 ```ts
 const manifest: ModuleManifest = {
   name: 'Auth',
-  author: 'Heliactyl',
+  author: 'Schokr-Panel',
   targetVersion: '20.11.0',
   description: 'Authentication (email/username/password) and bearer sessions',
   dependencies: ['Core'], // registration is dependency-ordered (topological sort)

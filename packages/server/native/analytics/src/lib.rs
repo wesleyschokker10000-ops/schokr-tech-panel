@@ -1,4 +1,4 @@
-//! Altare analytics aggregation — Rust port of `aggregateBuckets` from
+//! Nexus-Schokr analytics aggregation — Rust port of `aggregateBuckets` from
 //! `packages/server/lib/analytics/store.ts`.
 //!
 //! Exposed to Bun via `bun:ffi` as a cdylib. The input is a flat `Float64Array`

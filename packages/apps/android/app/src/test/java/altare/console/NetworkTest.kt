@@ -12,7 +12,7 @@ import org.junit.Test
 import retrofit2.Retrofit
 import retrofit2.converter.kotlinx.serialization.asConverterFactory
 import altare.console.data.model.LoginRequest
-import altare.console.data.remote.AltareApi
+import altare.console.data.remote.NexusSchokrApi
 import altare.console.data.remote.ApiResult
 import altare.console.data.remote.safeCall
 
@@ -23,7 +23,7 @@ import altare.console.data.remote.safeCall
 class NetworkTest {
 
     private lateinit var server: MockWebServer
-    private lateinit var api: AltareApi
+    private lateinit var api: NexusSchokrApi
     private val json = Json { ignoreUnknownKeys = true; isLenient = true; coerceInputValues = true }
 
     @Before
@@ -34,7 +34,7 @@ class NetworkTest {
             .baseUrl(server.url("/"))
             .addConverterFactory(json.asConverterFactory("application/json".toMediaType()))
             .build()
-            .create(AltareApi::class.java)
+            .create(NexusSchokrApi::class.java)
     }
 
     @After

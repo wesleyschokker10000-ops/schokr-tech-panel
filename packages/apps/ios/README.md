@@ -1,6 +1,6 @@
-# Altare Console — iOS
+# Nexus-Schokr Console — iOS
 
-Native SwiftUI client for the Altare panel, mirroring `packages/apps/android`. Targets **iOS 26+** and uses **Liquid Glass** throughout.
+Native SwiftUI client for the Nexus-Schokr panel, mirroring `packages/apps/android`. Targets **iOS 26+** and uses **Liquid Glass** throughout.
 
 ## Stack
 
@@ -14,10 +14,10 @@ Native SwiftUI client for the Altare panel, mirroring `packages/apps/android`. T
 ```sh
 brew install xcodegen          # one-time
 cd packages/apps/ios
-xcodegen generate              # creates AltareConsole.xcodeproj
-open AltareConsole.xcodeproj   # then ⌘R, or:
+xcodegen generate              # creates Nexus-SchokrConsole.xcodeproj
+open Nexus-SchokrConsole.xcodeproj   # then ⌘R, or:
 
-xcodebuild -project AltareConsole.xcodeproj -scheme AltareConsole \
+xcodebuild -project Nexus-SchokrConsole.xcodeproj -scheme Nexus-SchokrConsole \
   -sdk iphonesimulator -destination 'platform=iOS Simulator,name=iPhone 17' \
   CODE_SIGNING_ALLOWED=NO build
 ```
@@ -27,8 +27,8 @@ Requires JDK-free Xcode 26 toolchain. Use a real release/signing identity + `arc
 ## Layout
 
 ```
-AltareConsole/
-  App/            AltareConsoleApp, AppModel (session/tenants/theme), RootTabView
+Nexus-SchokrConsole/
+  App/            Nexus-SchokrConsoleApp, AppModel (session/tenants/theme), RootTabView
   Core/           Models, APIClient, ConsoleStream (SSE), Keychain, Format
   DesignSystem/   Palette + Liquid Glass components (GlassCard, SectionCard, buttons, …)
   Features/
@@ -42,7 +42,7 @@ AltareConsole/
 
 ## Notes
 
-- App icon is generated into `Assets.xcassets/AppIcon.appiconset` (black bg + Altare mark).
+- App icon is generated into `Assets.xcassets/AppIcon.appiconset` (black bg + Nexus-Schokr mark).
 - Discord linking opens the website (the panel disables in-app Discord login); the gate offers a refresh.
 - AFK rewards run a 30s heartbeat loop while the Rewards view model is alive.
 - Console streams request their server scope and release the relay when cancelled. Upgrade the app alongside

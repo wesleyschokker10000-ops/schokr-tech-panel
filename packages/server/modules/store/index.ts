@@ -29,7 +29,7 @@ interface TenantExtrasRow {
 
 export const manifest: ModuleManifest = {
   name: 'Store',
-  author: 'Heliactyl',
+  author: 'Schokr-Panel',
   targetVersion: '20.11.118',
   description: 'Resource store purchases using credits',
 };

@@ -27,9 +27,9 @@ export function AppFooter() {
         data-sidebar={hasSidebar(pathname)}
         className="footer-content relative mx-auto flex w-full flex-col items-center gap-3 px-6 py-6 md:flex-row md:gap-4 md:py-4"
       >
-        <span className="order-3 md:order-1">© 2026 {branding.name}. Powered by Heliactyl Next.</span>
+        <span className="order-3 md:order-1">          © 2026 {branding.name}. Powered by Heliactyl Next.</span>
         <span data-no-i18n className="order-1 text-center tracking-tight md:order-2 md:text-left">
-          Heliactyl Next {version} @{' '}
+          Schokr-Panel {version} @{' '}
           {released ? (
             <span className="font-mono" title={commit}>
               {commit.slice(0, 7)}

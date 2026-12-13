@@ -27,7 +27,7 @@ router.get('/tenants/:tenantId/rewards', async (c) => {
 
   const state = await dailyStatus(client, ok.userId);
   const [owner] = await client`SELECT ownerUserId FROM tenants WHERE id = ${tenantId}`;
-  // Calculate active users and party mode - use global presence across all Altare users
+  // Calculate active users and party mode - use global presence across all Nexus-Schokr users
   const afkStats = await getGlobalAFKStats(client);
   const plusMultiplier = (await getTeamPlan(client, tenantId)).plus ? 1.3 : 1;
 

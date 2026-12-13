@@ -85,7 +85,7 @@ function effective(attrs: TerminalAttrs): TerminalAttrs {
 
 // Derive the softer console accent from the same orange as primary buttons.
 const CONSOLE_BRAND_COLOR = 'color-mix(in srgb, var(--color-brand) 80%, white)';
-const DAEMON_BRANDING_PREFIX = /^(\s*)(\[(?:Pterodactyl|Altare) Daemon\]:?|container@(?:pterodactyl|altare)~)/i;
+const DAEMON_BRANDING_PREFIX = /^(\s*)(\[(?:Pterodactyl|Nexus-Schokr) Daemon\]:?|container@(?:pterodactyl|altare)~)/i;
 
 /** Brand display cells only: raw cursor positions and game output stay intact. */
 function brandDaemonPrefix(cells: Cell[]): Cell[] {
@@ -130,7 +130,7 @@ function renderCells(cells: Cell[]): string {
 }
 
 const TS_LEVEL_PREFIX = /^(\d{2}:\d{2}:\d{2})\s+[^\]]+]\s*:\s*/;
-const ALTARE_BRACKET_PREFIX = /^\[(?:Altare|Praktijk-Hub ICT)]:\s*/;
+const ALTARE_BRACKET_PREFIX = /^\[(?:Nexus-Schokr|Praktijk-Hub ICT)]:\s*/;
 const CLIENT_BRACKET_PREFIX = /^\[client]\s*/i;
 
 function toHms(d: Date): string {
@@ -486,7 +486,7 @@ export class ConsoleTerminal {
     const plain = this.plainText(content);
     const isEcho = this.consumeEcho(plain);
     let ts: string | null = null;
-    let showAltare = false;
+    let showNexus-Schokr = false;
     let showClient = false;
 
     const tsMatch = plain.match(TS_LEVEL_PREFIX);
@@ -497,7 +497,7 @@ export class ConsoleTerminal {
     }
     const bracket = this.stripPrefix(content, ALTARE_BRACKET_PREFIX);
     if (bracket.matched) {
-      showAltare = true;
+      showNexus-Schokr = true;
       content = bracket.cells;
     }
     const client = this.stripPrefix(content, CLIENT_BRACKET_PREFIX);
@@ -515,10 +515,10 @@ export class ConsoleTerminal {
     row.style.marginBottom = '2px';
     row.style.whiteSpace = 'pre-wrap';
 
-    if (content.length > 0 || ts || showAltare || showClient) {
+    if (content.length > 0 || ts || showNexus-Schokr || showClient) {
       const tsBadge = badge(ts ?? toHms(new Date()), '#262626', '#e5e7eb', '400');
       row.appendChild(tsBadge);
-      if (showAltare)
+      if (showNexus-Schokr)
         row.appendChild(
           badge('Server', 'color-mix(in srgb, var(--color-brand) 14%, transparent)', CONSOLE_BRAND_COLOR),
         );

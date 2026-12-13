@@ -9,7 +9,7 @@ import androidx.compose.ui.unit.sp
 import altare.console.R
 
 /**
- * Altare brand typeface — Kunst Grotesk, the same face the web console uses.
+ * Nexus-Schokr brand typeface — Kunst Grotesk, the same face the web console uses.
  * Only two physical weights ship with the app (regular 400, medium 500), so the
  * heavier weights are mapped onto the medium file so bold-ish text still renders
  * in the brand face instead of falling back to the system sans.
@@ -24,7 +24,7 @@ val KunstGrotesk = FontFamily(
 private val baseTypography = Typography()
 
 /** Material 3 type scale, re-skinned so every text style uses Kunst Grotesk. */
-val AltareTypography = baseTypography.copy(
+val NexusSchokrTypography = baseTypography.copy(
     displayLarge = baseTypography.displayLarge.copy(fontFamily = KunstGrotesk),
     displayMedium = baseTypography.displayMedium.copy(fontFamily = KunstGrotesk),
     displaySmall = baseTypography.displaySmall.copy(fontFamily = KunstGrotesk),

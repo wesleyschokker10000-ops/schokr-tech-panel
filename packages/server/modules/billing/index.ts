@@ -20,7 +20,7 @@ const router = new Hono<AppEnv>();
 
 export const manifest: ModuleManifest = {
   name: 'Billing',
-  author: 'Heliactyl',
+  author: 'Schokr-Panel',
   targetVersion: '20.11.118',
   description: 'Credits purchases via Stripe',
 };

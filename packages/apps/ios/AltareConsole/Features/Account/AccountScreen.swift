@@ -162,7 +162,7 @@ struct AccountScreen: View {
             }
             Button("Cancel", role: .cancel) {}
         } message: {
-            Text("You'll need to sign in again to use Altare.")
+            Text("You'll need to sign in again to use Nexus-Schokr.")
         }
     }
 

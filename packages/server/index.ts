@@ -162,7 +162,7 @@ export async function createApp(options?: { config?: ServerConfig; serve?: boole
   if (options?.serve) {
     const port = config.server.port;
     const host = config.server.host;
-    console.log(`[Heliactyl] Starting ${config.app.name} on ${host}:${port}`);
+    console.log(`[Schokr-Panel] Starting ${config.app.name} on ${host}:${port}`);
 
     server = Bun.serve({
       port,

@@ -11,7 +11,7 @@ import altare.console.ui.auth.DiscordLinkGate
 import altare.console.ui.auth.LoginScreen
 import altare.console.ui.components.LoadingScreen
 import altare.console.ui.navigation.AppNavHost
-import altare.console.ui.theme.AltareTheme
+import altare.console.ui.theme.NexusSchokrTheme
 
 /**
  * Root composable: applies the theme (honoring the dynamic-color preference)
@@ -20,13 +20,13 @@ import altare.console.ui.theme.AltareTheme
  * flips [AppState.loggedIn] and this recomposes automatically.
  */
 @Composable
-fun AltareRoot() {
+fun NexusSchokrRoot() {
     val appVm: AppViewModel = appViewModel { c ->
         AppViewModel(c.session, c.authRepository, c.tenantRepository, c.consoleRepository)
     }
     val state by appVm.state.collectAsStateWithLifecycle()
 
-    AltareTheme(dynamicColor = state.dynamicColor) {
+    NexusSchokrTheme(dynamicColor = state.dynamicColor) {
         Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             when {
                 state.booting -> LoadingScreen()

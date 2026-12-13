@@ -73,11 +73,11 @@ import altare.console.data.model.WalletTransferRequest
 import altare.console.data.model.WalletTransferResult
 
 /**
- * Full Altare/Heliactyl REST surface. All paths are relative to the configured
+ * Full Nexus-Schokr/Schokr-Panel REST surface. All paths are relative to the configured
  * panel base URL (which must end in `/`); auth is the `Authorization: Bearer`
  * header injected by the OkHttp interceptor in [ApiProvider].
  */
-interface AltareApi {
+interface NexusSchokrApi {
 
     // --- runtime config ---
     @GET("config.json")

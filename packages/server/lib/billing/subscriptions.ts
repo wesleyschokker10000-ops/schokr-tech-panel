@@ -12,11 +12,11 @@ export async function plusPrice(stripe: Stripe) {
       price.recurring?.interval !== 'month' ||
       price.recurring.interval_count !== 1
     )
-      throw new Error('Unexpected Altare Plus price configuration');
+      throw new Error('Unexpected Nexus-Schokr Plus price configuration');
     return price;
   }
   const product = await stripe.products.create(
-    { name: 'Altare Plus', metadata: { application: 'altare-console', plan: 'plus' } },
+    { name: 'Nexus-Schokr Plus', metadata: { application: 'altare-console', plan: 'plus' } },
     { idempotencyKey: 'altare-plus-product-v1' },
   );
   return stripe.prices.create(
@@ -41,7 +41,7 @@ export async function syncSubscription(client: HeliaDBClient, stripe: Stripe, su
     item.price.unit_amount !== 799 ||
     item.quantity !== 1
   )
-    throw new Error('Subscription price does not match Altare Plus');
+    throw new Error('Subscription price does not match Nexus-Schokr Plus');
   const invoice = subscription.latest_invoice;
   // Never grant a trial, incomplete checkout, or an unpaid future billing period.
   const paidUntil =

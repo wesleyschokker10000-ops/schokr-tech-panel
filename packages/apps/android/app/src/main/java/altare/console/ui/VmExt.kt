@@ -6,7 +6,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.compose.runtime.Composable
-import altare.console.AltareApp
+import altare.console.NexusSchokrApp
 import altare.console.di.AppContainer
 
 /**
@@ -22,7 +22,7 @@ inline fun <reified VM : ViewModel> appViewModel(
     key = key,
     factory = viewModelFactory {
         initializer {
-            val app = this[APPLICATION_KEY] as AltareApp
+            val app = this[APPLICATION_KEY] as NexusSchokrApp
             create(app.container)
         }
     },

@@ -1,6 +1,6 @@
-## Altare
+## Nexus-Schokr
 
-Heliactyl Next is Altare's server hosting console, built with Bun, React, and Pterodactyl.
+Schokr-Panel is Nexus-Schokr's server hosting console, built with Bun, React, and Pterodactyl.
 
 ### Repository
 
@@ -61,7 +61,7 @@ annotated reference):
 
 #### Database URL protocols
 
-Heliactyl supports multiple databases through Bun.SQL and infers the adapter from the URL scheme:
+Schokr-Panel supports multiple databases through Bun.SQL and infers the adapter from the URL scheme:
 
 - SQLite (recommended for local dev):
   - `sqlite://./data/altare.db` (relative to `packages/server`)
@@ -86,7 +86,7 @@ lets the server run without Redis (dev/tests only).
 #### Pterodactyl
 
 Provide `url`, `apiKey` (application key), and `clientKey` (client key). Background jobs reconcile servers and
-sync eggs at the configured intervals. Heliactyl assumes you are running Cryogenic, our Rust-based replacement
+sync eggs at the configured intervals. Schokr-Panel assumes you are running Cryogenic, our Rust-based replacement
 for Wings.
 
 Console WebSockets originate from the API. Configure node access for the panel and API, and keep node
@@ -121,8 +121,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the engineering standards.
 
 ### Attribution Requirement
 
-This project is licensed under the Altare Open Source License. Public deployments must include visible attribution in the site footer.
+This project is licensed under the Nexus-Schokr Open Source License. Public deployments must include visible attribution in the site footer.
 
 ### Copyright
 
-Copyright (c) Altare, Inc. All rights reserved. A project by Matt James.
+Copyright (c) Nexus-Schokr, Inc. All rights reserved. A project by Matt James.

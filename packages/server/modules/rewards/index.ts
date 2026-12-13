@@ -19,7 +19,7 @@ const router = new Hono<AppEnv>();
 
 export const manifest: ModuleManifest = {
   name: 'Rewards',
-  author: 'Heliactyl',
+  author: 'Schokr-Panel',
   targetVersion: '20.11.118',
   description: 'Daily rewards, AFK accrual, and leaderboard',
 };

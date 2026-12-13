@@ -1,5 +1,5 @@
 /**
- * Altare i18n — framework-agnostic runtime translator shared by cloud + hosting.
+ * Nexus-Schokr i18n — framework-agnostic runtime translator shared by cloud + hosting.
  *
  * Translates rendered DOM text against a dictionary keyed by the exact English
  * source string, including declared message templates and punctuation variants.

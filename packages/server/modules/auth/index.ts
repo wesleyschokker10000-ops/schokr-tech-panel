@@ -20,7 +20,7 @@ import auditRouter from './audit';
 
 const manifest: ModuleManifest = {
   name: 'Auth',
-  author: 'Heliactyl',
+  author: 'Schokr-Panel',
   targetVersion: '20.11.118',
   description: 'Authentication (email/username/password) and bearer sessions',
   dependencies: ['Core'],

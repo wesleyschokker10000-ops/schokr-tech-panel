@@ -1,6 +1,6 @@
 # Contributing
 
-Engineering standards for Heliactyl Next. PRs are expected to meet all of them.
+Engineering standards for Schokr-Panel. PRs are expected to meet all of them.
 
 ## Release versions
 

@@ -103,7 +103,7 @@ describe('ConsoleTerminal', () => {
   });
 
   it('preserves message colors, escapes HTML, and handles already branded daemon prefixes', () => {
-    terminal.write('\x1b[33m[Altare Daemon]:\x1b[0m \x1b[31m<error>\x1b[0m\n');
+    terminal.write('\x1b[33m[Nexus-Schokr Daemon]:\x1b[0m \x1b[31m<error>\x1b[0m\n');
     terminal.flushNow();
     expect(container.textContent).toContain('[Pterodactyl Daemon]: <error>');
     expect(container.querySelector('error')).toBeNull();

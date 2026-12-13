@@ -1,4 +1,4 @@
-# Heliactyl Next database schema (YAML -> auto-migrations)
+# Schokr-Panel database schema (YAML -> auto-migrations)
 
 tables:
   - name: users

@@ -83,9 +83,9 @@ Boost or other reward integrations outside this repository should send a stable 
 to the management API. The API prevents duplicate keyed adjustments; it cannot infer that two independently
 submitted staff gifts represent the same external event.
 
-### Altare Plus and team snapshot storage
+### Nexus-Schokr Plus and team snapshot storage
 
-Altare Plus is a team subscription, billed at USD 7.99 per month. It adds 4 GiB RAM,
+Nexus-Schokr Plus is a team subscription, billed at USD 7.99 per month. It adds 4 GiB RAM,
 20 GiB disk, 100% CPU and two server slots without modifying purchased extras. The
 paid-through date is authoritative: incomplete checkouts and unpaid renewals do
 not grant a future period. Cancellation is available through Billing's customer

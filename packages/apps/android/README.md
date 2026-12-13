@@ -1,10 +1,11 @@
 # Altare for Android
 
 A native Android client for the Altare / Heliactyl game-server hosting panel. Built with **Kotlin + Jetpack
+A native Android client for the Nexus-Schokr / Schokr-Panel game-server hosting panel. Built with **Kotlin + Jetpack
 Compose + Material 3** (dark-first, with Material You dynamic color on Android 12+). It talks to the same
 Bun/Hono API as the web client.
 
-> Part of the Heliactyl monorepo at `packages/apps/android`. It is a standalone Gradle project (it does not
+> Part of the Schokr-Panel monorepo at `packages/apps/android`. It is a standalone Gradle project (it does not
 > use Bun/`bun install`); build it with the Android toolchain as described below.
 
 ## Features
@@ -28,7 +29,7 @@ Full parity with the web panel, tuned for mobile:
 ```
 data/
   model/        kotlinx.serialization data classes (mirror the API DTOs)
-  remote/       Retrofit AltareApi, ApiProvider (OkHttp + dynamic base URL), ConsoleStream (okhttp-sse), ApiResult
+  remote/       Retrofit Nexus-SchokrApi, ApiProvider (OkHttp + dynamic base URL), ConsoleStream (okhttp-sse), ApiResult
   prefs/        DataStore-backed AppPreferences (panel URL, token, active tenant, theme)
   session/      SessionManager (in-memory session + URL normalization; the OkHttp interceptor reads it)
   repository/   Auth / Tenant / Server / Console / Economy repositories (return ApiResult<T>)

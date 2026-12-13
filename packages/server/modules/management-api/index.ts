@@ -19,7 +19,7 @@ const router = new Hono<AppEnv>();
 
 export const manifest: ModuleManifest = {
   name: 'Management API',
-  author: 'Heliactyl',
+  author: 'Schokr-Panel',
   targetVersion: '20.11.118',
   description: 'External credit management and account operations API',
 };
