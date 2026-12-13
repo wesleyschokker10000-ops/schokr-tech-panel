@@ -1,0 +1,208 @@
+# ============================================================
+#  Heliactyl Next — Server Config
+# ============================================================
+
+app:
+  name: "Praktijk-Hub ICT"
+  version: "20.11.118"
+
+# -----------------------------------------------------------
+#  Product profile and branding
+#  profile: "practice-hub" hides AFK, daily rewards, referrals,
+#  Halloween, staking and savings. Use "heliactyl" for the full
+#  consumer feature set. Individual features can be overridden.
+# -----------------------------------------------------------
+product:
+  profile: "practice-hub"
+  branding:
+    name: "Praktijk-Hub ICT"
+    logoUrl: null
+    accentColor: "#0f766e"
+    supportEmail: null
+    domain: null
+    legal:
+      privacyUrl: null
+      termsUrl: null
+      statusUrl: null
+      processorAgreementUrl: null
+  features: {}
+
+# -----------------------------------------------------------
+#  HTTP server
+# -----------------------------------------------------------
+server:
+  # Set true only when your reverse proxy overwrites forwarding headers.
+  trustProxyHeaders: false
+  host: "0.0.0.0"
+  port: 3000
+  # basePath: "/api"   # optional prefix for all routes
+
+  cors:
+    origins:
+      - "http://localhost:5173"   # Vite dev server
+      - "https://altare.sh"
+      - "https://www.altare.sh"
+      - "https://control.altare.sh"
+    allowCredentials: true
+
+# -----------------------------------------------------------
+#  Security
+# -----------------------------------------------------------
+security:
+  sessionTtlSeconds: 604800   # 7 days
+  passwordHashing:
+    algorithm: bcrypt
+    bcryptRounds: 12
+  # AES-256 key used to encrypt Pterodactyl passwords at rest.
+  # Generate with: openssl rand -hex 32
+  encryptionKey: "CHANGE_ME_64_char_hex_encryption_key"
+  cap:
+    enabled: false
+    siteKey: ""
+    scriptUrl: "https://unpkg.com/@cap.js/widget@0.1.56/cap.min.js"
+    widgetApiEndpoint: ""
+    verifyUrl: ""
+    secretKey: ""
+
+# -----------------------------------------------------------
+#  Database (SQLite via Bun SQL)
+# -----------------------------------------------------------
+database:
+  url: "sqlite://./data/altare.db"
+
+# -----------------------------------------------------------
+#  Redis
+# -----------------------------------------------------------
+redis:
+  url: "redis://localhost:6379"
+  namespace: "altare:v15"
+  allowInMemoryFallback: false   # set true only for local dev / tests
+
+# -----------------------------------------------------------
+#  Pterodactyl
+# -----------------------------------------------------------
+pterodactyl:
+  url: "http://2.29.240.48"
+  apiKey: "ptla_M8fDaGtGSskbhr5XE9V9GxTq8nlzO6u7hDExWjxLBPa"     # Application API key
+  clientKey: "ptlc_SPJZZlOTEi3mghRXmpBU13vERfDiDETSNVtW9dnEY1o"  # Client API key
+
+# -----------------------------------------------------------
+#  Background jobs
+# -----------------------------------------------------------
+# -----------------------------------------------------------
+#  Labs and cohorts
+# -----------------------------------------------------------
+labs:
+  maxConcurrentPerTenant: 50
+  defaultExpiryDays: 30
+
+# -----------------------------------------------------------
+#  Background jobs
+# -----------------------------------------------------------
+jobs:
+  enabled: true
+  startupRun: true
+  eggSyncIntervalMinutes: 10
+  reconcileIntervalMinutes: 30
+
+# -----------------------------------------------------------
+#  Packages / resource tiers
+# -----------------------------------------------------------
+packages:
+  defaultPackage: "free"
+  maxTenantsDefault: 2
+  items:
+    free:
+      memoryMb: 6144
+      diskMb: 10240
+      cpuPercent: 150
+      serverSlots: 4
+    basic:
+      memoryMb: 4096
+      diskMb: 20480
+      cpuPercent: 200
+      serverSlots: 3
+    pro:
+      memoryMb: 16384
+      diskMb: 81920
+      cpuPercent: 400
+      serverSlots: 10
+
+# -----------------------------------------------------------
+#  Store pricing (credits, stored as cents)
+#  607.5 credits / 1 GiB RAM  => 59.326171875 cents / MB
+#  607.5 credits / 10 GiB disk => 5.9326171875 cents / MB
+#  405 credits / 50% CPU     => 810 cents / %
+#  337.5 credits / server slot => 33750 cents / slot
+# -----------------------------------------------------------
+store:
+  prices:
+    memoryMb: 59.326171875
+    diskMb: 5.9326171875
+    cpuPercent: 810
+    serverSlot: 33750
+
+# Set true after configuring APP_BACKUP_DRIVER=s3 and Cloudflare R2 in the
+# Pterodactyl Panel. Snapshots are archived independently using its S3 backup driver.
+# Also set SNAPSHOT_S3_ENDPOINT, SNAPSHOT_S3_BUCKET, SNAPSHOT_S3_ACCESS_KEY_ID,
+# SNAPSHOT_S3_SECRET_ACCESS_KEY and optionally SNAPSHOT_S3_REGION in the service environment.
+# The snapshot credentials must read the panel backup prefix and write team-snapshots/.
+cloudSnapshots:
+  enabled: false
+
+# -----------------------------------------------------------
+#  Locations (must match Pterodactyl location IDs)
+# -----------------------------------------------------------
+locations:
+  - id: 1
+    slug: "th-bkk"
+    name: "Bangkok, Thailand"
+    # lockedPackage: "pro"   # restrict location to a specific package tier
+
+# -----------------------------------------------------------
+#  OAuth
+# -----------------------------------------------------------
+oauth:
+  discord:
+    enabled: false  # when true, a linked Discord account is required for the economy
+    clientId: "CHANGE_ME_discord_client_id"
+    clientSecret: "CHANGE_ME_discord_client_secret"
+    redirectUri: "http://localhost:3000/api/auth/discord/callback"
+    scopes:
+      - identify
+      - email
+      - guilds.members.read
+
+# -----------------------------------------------------------
+#  Discord bot (for guild role checks etc.)
+# -----------------------------------------------------------
+discord:
+  botToken: "CHANGE_ME_discord_bot_token"
+  guildId: "CHANGE_ME_discord_guild_id"
+  halloweenRoleId: "1563678404392521759"
+
+# -----------------------------------------------------------
+#  Billing / Stripe
+# -----------------------------------------------------------
+billing:
+  creditsPerUsd: 750
+  currency: "usd"
+  stripe:
+    secretKey: "CHANGE_ME_stripe_secret_key"
+    publishableKey: "CHANGE_ME_stripe_publishable_key"
+    # Configure the endpoint described in docs/operations.md to fulfill payments without the browser.
+    webhookSecret: ""
+  antiAbuse:
+    enabled: true
+    minAmountUsdCents: 500
+    maxAmountUsdCents: 200000
+    maxPendingPerTenant: 3
+    maxAttemptsPerHourPerTenant: 10
+    maxAttemptsPer10MinPerIp: 8
+
+# -----------------------------------------------------------
+#  Management API
+# -----------------------------------------------------------
+api:
+  management:
+    apiKey: "CHANGE_ME_management_api_key"

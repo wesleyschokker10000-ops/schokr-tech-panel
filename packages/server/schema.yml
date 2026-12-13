@@ -1,0 +1,656 @@
+# Heliactyl Next database schema (YAML -> auto-migrations)
+
+tables:
+  - name: users
+    columns:
+      - { name: id, type: uuid, primaryKey: true }
+      - { name: email, type: string, unique: true }
+      - { name: username, type: string, unique: true }
+      - { name: usernameChanges, type: json }
+      - { name: discriminator, type: string }
+      - { name: bio, type: string }
+      - { name: bannerUrl, type: string }
+      - { name: isPrivate, type: boolean, notNull: true, default: 0 }
+      - { name: passwordHash, type: string }
+      - { name: discordId, type: string, unique: true }
+      - { name: googleId, type: string }
+      - { name: avatarUrl, type: string }
+      - { name: isAdmin, type: boolean, notNull: true, default: 0 }
+      - { name: economyLocked, type: boolean, notNull: true, default: 0 }
+      - { name: economyLockReason, type: string }
+      - { name: economyLockedAt, type: datetime }
+      - { name: maxTenants, type: int }
+      - { name: referralCode, type: string }
+      - { name: referredByUserId, type: uuid, references: { table: users, column: id, onDelete: SET NULL } }
+      - { name: emailCanonical, type: string }
+      - { name: banned, type: boolean, notNull: true, default: 0 }
+      - { name: bannedReason, type: string }
+      - { name: bannedAt, type: datetime }
+      - { name: transfersVerified, type: boolean, notNull: true, default: 0 }
+      - { name: createdAt, type: datetime, notNull: true, default: now }
+      - { name: updatedAt, type: datetime, notNull: true, default: now }
+    indexes:
+      - { columns: [email] }
+      - { columns: [emailCanonical] }
+      - { columns: [username] }
+      - { columns: [discordId] }
+      - { columns: [googleId], unique: true }
+      - { columns: [referralCode], unique: true }
+      - { columns: [referredByUserId] }
+
+  - name: auth_identity_keys
+    columns:
+      - { name: id, type: string, primaryKey: true }
+      - { name: userId, type: uuid, notNull: true, references: { table: users, column: id, onDelete: CASCADE } }
+      - { name: kind, type: string, notNull: true }
+    indexes:
+      - { columns: [userId] }
+
+  - name: user_sessions
+    columns:
+      - { name: id, type: uuid, primaryKey: true }
+      - { name: userId, type: uuid, notNull: true, references: { table: users, column: id, onDelete: CASCADE } }
+      - { name: token, type: string, unique: true }
+      - { name: createdAt, type: datetime, notNull: true, default: now }
+      - { name: expiresAt, type: datetime, notNull: true }
+      - { name: ip, type: string }
+      - { name: userAgent, type: string }
+    indexes:
+      - { columns: [userId] }
+
+  - name: admin_user_notes
+    columns:
+      - { name: id, type: uuid, primaryKey: true }
+      - { name: targetUserId, type: uuid, notNull: true, references: { table: users, column: id, onDelete: CASCADE } }
+      - { name: authorUserId, type: uuid, references: { table: users, column: id, onDelete: SET NULL } }
+      - { name: body, type: text, notNull: true }
+      - { name: createdAt, type: datetime, notNull: true, default: now }
+    indexes:
+      - { columns: [targetUserId, createdAt] }
+
+  - name: audit_logs
+    columns:
+      - { name: id, type: uuid, primaryKey: true }
+      - { name: userId, type: uuid, notNull: true, references: { table: users, column: id, onDelete: CASCADE } }
+      - { name: tenantId, type: uuid, references: { table: tenants, column: id, onDelete: SET NULL } }
+      - { name: action, type: string, notNull: true }
+      - { name: actorType, type: string, notNull: true }
+      - { name: ip, type: string }
+      - { name: userAgent, type: string }
+      - { name: metadata, type: json }
+      - { name: createdAt, type: datetime, notNull: true, default: now }
+    indexes:
+      - { columns: [userId, createdAt] }
+      - { columns: [action, ip, userId] }
+      - { columns: [tenantId, createdAt] }
+
+  - name: tenants
+    columns:
+      - { name: id, type: uuid, primaryKey: true }
+      - { name: name, type: string, notNull: true }
+      - { name: ownerUserId, type: uuid, notNull: true, references: { table: users, column: id, onDelete: CASCADE } }
+      - { name: packageId, type: string, notNull: true }
+      - { name: creditsCents, type: int, notNull: true, default: 0 }
+      - { name: paymentsEnabled, type: boolean, notNull: true, default: 0 }
+      - { name: handle, type: string }
+      - { name: stripeCustomerId, type: string }
+      - { name: extraMemoryMb, type: int, notNull: true, default: 0 }
+      - { name: extraDiskMb, type: int, notNull: true, default: 0 }
+      - { name: extraCpuPercent, type: int, notNull: true, default: 0 }
+      - { name: extraServerSlots, type: int, notNull: true, default: 0 }
+      - { name: extraAllocationSlots, type: int, notNull: true, default: 0 }
+      - { name: availableAllocationSlots, type: int, notNull: true, default: 0 }
+      - { name: lastDailyRewardClaimISO, type: datetime }
+      - { name: currentStreak, type: int, notNull: true, default: 0 }
+      - { name: lastStreakUpdateISO, type: datetime }
+      - { name: afkLockedByUserId, type: uuid, references: { table: users, column: id, onDelete: SET NULL } }
+      - { name: createdAt, type: datetime, notNull: true, default: now }
+      - { name: updatedAt, type: datetime, notNull: true, default: now }
+    indexes:
+      - { columns: [ownerUserId] }
+      - { columns: [handle], unique: true }
+
+  - name: tenant_members
+    columns:
+      - { name: tenantId, type: uuid, notNull: true, references: { table: tenants, column: id, onDelete: CASCADE } }
+      - { name: userId, type: uuid, notNull: true, references: { table: users, column: id, onDelete: CASCADE } }
+      - { name: role, type: string, notNull: true }
+    indexes:
+      - { columns: [tenantId, userId], unique: true }
+
+  - name: tenant_roles
+    columns:
+      - { name: id, type: uuid, primaryKey: true }
+      - { name: tenantId, type: uuid, notNull: true, references: { table: tenants, column: id, onDelete: CASCADE } }
+      - { name: name, type: string, notNull: true }
+      - { name: description, type: string }
+      - { name: permissions, type: json, notNull: true }
+      - { name: serverIds, type: json }
+      - { name: dashboardSections, type: json }
+      - { name: createdAt, type: datetime, notNull: true, default: now }
+      - { name: updatedAt, type: datetime, notNull: true, default: now }
+    indexes:
+      - { columns: [tenantId, name], unique: true }
+      - { columns: [tenantId, createdAt] }
+
+  - name: tenant_ptero_accounts
+    columns:
+      - { name: tenantId, type: uuid, primaryKey: true, references: { table: tenants, column: id, onDelete: CASCADE } }
+      - { name: pteroUserId, type: int, notNull: true }
+      - { name: email, type: string, notNull: true }
+      - { name: encryptedPassword, type: string, notNull: true }
+
+  - name: eggs
+    columns:
+      - { name: id, type: uuid, primaryKey: true }
+      - { name: nestId, type: int, notNull: true }
+      - { name: eggId, type: int, notNull: true }
+      - { name: name, type: string, notNull: true }
+      - { name: dockerImage, type: string, notNull: true }
+      - { name: startup, type: string, notNull: true }
+      - { name: environment, type: json }
+    indexes:
+      - { columns: [nestId] }
+      - { columns: [eggId], unique: true }
+
+  - name: servers
+    columns:
+      - { name: id, type: uuid, primaryKey: true }
+      - { name: tenantId, type: uuid, notNull: true, references: { table: tenants, column: id, onDelete: CASCADE } }
+      - { name: pteroServerId, type: int, notNull: true }
+      - { name: pteroIdentifier, type: string, notNull: true, default: '' }
+      - { name: name, type: string, notNull: true }
+      - { name: eggId, type: int, notNull: true }
+      - { name: dockerImage, type: string, notNull: true }
+      - { name: memoryMb, type: int, notNull: true }
+      - { name: diskMb, type: int, notNull: true }
+      - { name: cpuPercent, type: int, notNull: true }
+      - { name: locationId, type: int, notNull: true }
+      - { name: extraAllocationSlots, type: int, notNull: true, default: 0 }
+      - { name: snapshotSlots, type: int, notNull: true, default: 3 }
+      - { name: plusLocationSuspended, type: boolean, notNull: true, default: 0 }
+      - { name: addonMinecraftVersion, type: string }
+      - { name: addonStartupFingerprint, type: string }
+      - { name: createdAt, type: datetime, notNull: true, default: now }
+    indexes:
+      - { columns: [tenantId] }
+      - { columns: [pteroIdentifier], unique: true }
+
+  - name: server_snapshots
+    columns:
+      - { name: serverId, type: uuid, primaryKey: true, references: { table: servers, column: id, onDelete: CASCADE } }
+      - { name: tenantId, type: uuid, notNull: true, references: { table: tenants, column: id, onDelete: CASCADE } }
+      - { name: enabled, type: boolean, notNull: true, default: 0 }
+      - { name: time1, type: string }
+      - { name: time2, type: string }
+      - { name: time3, type: string }
+      - { name: lastRun1, type: datetime }
+      - { name: lastRun2, type: datetime }
+      - { name: lastRun3, type: datetime }
+      - { name: createdAt, type: datetime, notNull: true, default: now }
+      - { name: updatedAt, type: datetime, notNull: true, default: now }
+    indexes:
+      - { columns: [tenantId] }
+
+  - name: server_snapshot_settings
+    columns:
+      - { name: serverId, type: uuid, primaryKey: true, references: { table: servers, column: id, onDelete: CASCADE } }
+      - { name: tenantId, type: uuid, notNull: true, references: { table: tenants, column: id, onDelete: CASCADE } }
+      - { name: enabled, type: boolean, notNull: true, default: 0 }
+      - { name: hourUtc, type: int, notNull: true, default: 3 }
+      - { name: lastRunAt, type: datetime }
+      - { name: pausedReason, type: string }
+      - { name: createdAt, type: datetime, notNull: true, default: now }
+      - { name: updatedAt, type: datetime, notNull: true, default: now }
+    indexes:
+      - { columns: [tenantId] }
+
+  - name: wallet_pockets
+    columns:
+      - { name: id, type: uuid, primaryKey: true }
+      - { name: tenantId, type: uuid, notNull: true, references: { table: tenants, column: id, onDelete: CASCADE } }
+      - { name: name, type: string, notNull: true }
+      - { name: color, type: string, notNull: true, default: '#3b82f6' }
+      - { name: icon, type: string, notNull: true, default: 'wallet' }
+      - { name: type, type: string, notNull: true, default: 'regular' }
+      - { name: balanceCents, type: int, notNull: true, default: 0 }
+      - { name: interestRatePerDay, type: float, notNull: true, default: 0 }
+      - { name: stakingDurationDays, type: int }
+      - { name: lockedUntil, type: datetime }
+      - { name: lastInterestAt, type: datetime }
+      - { name: createdAt, type: datetime, notNull: true, default: now }
+      - { name: updatedAt, type: datetime, notNull: true, default: now }
+    indexes:
+      - { columns: [tenantId, createdAt] }
+      - { columns: [tenantId, type] }
+
+  - name: wallet_transactions
+    columns:
+      - { name: id, type: uuid, primaryKey: true }
+      - { name: tenantId, type: uuid, notNull: true, references: { table: tenants, column: id, onDelete: CASCADE } }
+      - { name: amountCents, type: int, notNull: true } # positive for credit, negative for debit
+      - { name: type, type: string, notNull: true, default: 'transfer' } # 'transfer' | 'adjustment' | 'pocket_transfer'
+      - { name: counterpartyTenantId, type: uuid, references: { table: tenants, column: id, onDelete: SET NULL } }
+      - { name: counterpartyHandle, type: string }
+      - { name: pocketId, type: uuid, references: { table: wallet_pockets, column: id, onDelete: SET NULL } }
+      - { name: source, type: string, notNull: true, default: unknown }
+      - { name: operationId, type: string }
+      - { name: description, type: string }
+      - { name: createdAt, type: datetime, notNull: true, default: now }
+    indexes:
+      - { columns: [tenantId, createdAt] }
+      - { columns: [pocketId, createdAt] }
+
+  # ===== Billing Purchases =====
+  - name: billing_purchases
+    columns:
+      - { name: id, type: uuid, primaryKey: true }
+      - { name: tenantId, type: uuid, notNull: true, references: { table: tenants, column: id, onDelete: CASCADE } }
+      - { name: stripeSessionId, type: string, unique: true }
+      - { name: stripePaymentIntentId, type: string }
+      - { name: amountUsdCents, type: int, notNull: true }
+      - { name: currency, type: string }
+      - { name: creditsCents, type: int, notNull: true }
+      - { name: status, type: string, notNull: true, default: 'pending' } # 'pending' | 'paid' | 'failed'
+      - { name: createdAt, type: datetime, notNull: true, default: now }
+      - { name: completedAt, type: datetime }
+    indexes:
+      - { columns: [tenantId, createdAt] }
+
+  # ===== Referrals =====
+  # Keep a Discord identity's referral claim after its account is deleted.
+  - name: referral_discord_claims
+    columns:
+      - { name: discordId, type: string, primaryKey: true }
+      - { name: createdAt, type: datetime, notNull: true, default: now }
+
+  - name: referrals
+    columns:
+      - { name: id, type: uuid, primaryKey: true }
+      - { name: referrerUserId, type: uuid, notNull: true, references: { table: users, column: id, onDelete: CASCADE } }
+      - { name: referredUserId, type: uuid, notNull: true, references: { table: users, column: id, onDelete: CASCADE } }
+      - { name: referrerTenantId, type: uuid, references: { table: tenants, column: id, onDelete: SET NULL } }
+      - { name: referredTenantId, type: uuid, references: { table: tenants, column: id, onDelete: SET NULL } }
+      - { name: referrerCreditsCents, type: int, notNull: true, default: 0 }
+      - { name: referredCreditsCents, type: int, notNull: true, default: 0 }
+      - { name: createdAt, type: datetime, notNull: true, default: now }
+    indexes:
+      - { columns: [referrerUserId] }
+      - { columns: [referredUserId], unique: true }
+      - { columns: [referrerTenantId] }
+      - { columns: [referredTenantId] }
+
+  - name: economy_operations
+    columns:
+      - { name: id, type: string, primaryKey: true }
+      - { name: fingerprint, type: string, notNull: true }
+      - { name: result, type: text, notNull: true }
+      - { name: createdAt, type: datetime, notNull: true }
+
+  # Claims deliberately survive tenant/account deletion: deleting a team cannot reset eligibility.
+  - name: reward_claims
+    columns:
+      - { name: claimKey, type: string, primaryKey: true }
+      - { name: identityKey, type: string, notNull: true }
+      - { name: rewardType, type: string, notNull: true }
+      - { name: period, type: string, notNull: true }
+      - { name: userId, type: string, notNull: true }
+      - { name: tenantId, type: string, notNull: true }
+      - { name: amountCents, type: int, notNull: true }
+      - { name: streak, type: int, notNull: true, default: 0 }
+      - { name: createdAt, type: datetime, notNull: true }
+    indexes:
+      - { columns: [identityKey, rewardType, period], unique: true }
+
+  - name: economy_reviews
+    columns:
+      - { name: id, type: string, primaryKey: true }
+      - { name: tenantId, type: string, notNull: true }
+      - { name: signal, type: string, notNull: true }
+      - { name: evidence, type: text, notNull: true }
+      - { name: createdAt, type: datetime, notNull: true }
+
+  - name: afk_sessions
+    columns:
+      - { name: userId, type: uuid, primaryKey: true, references: { table: users, column: id, onDelete: CASCADE } }
+      - { name: tenantId, type: uuid, notNull: true, references: { table: tenants, column: id, onDelete: CASCADE } }
+      - { name: identityKey, type: string, notNull: true, unique: true }
+      - { name: expiresAt, type: bigint, notNull: true }
+      - { name: lastAwardAt, type: bigint, notNull: true }
+    indexes:
+      - { columns: [expiresAt] }
+
+  - name: server_control_operations
+    columns:
+      - { name: id, type: string, primaryKey: true }
+      - { name: fingerprint, type: string, notNull: true }
+      - { name: status, type: string, notNull: true }
+      - { name: createdAt, type: datetime, notNull: true }
+
+  # Failed logins and system jobs may have no corresponding user or tenant row.
+  - name: security_events
+    columns:
+      - { name: id, type: uuid, primaryKey: true }
+      - { name: userId, type: string, notNull: true }
+      - { name: tenantId, type: string }
+      - { name: action, type: string, notNull: true }
+      - { name: actorType, type: string, notNull: true }
+      - { name: ip, type: string }
+      - { name: userAgent, type: string }
+      - { name: metadata, type: json }
+      - { name: createdAt, type: datetime, notNull: true, default: now }
+
+  - name: server_activity
+    columns:
+      - { name: id, type: uuid, primaryKey: true }
+      - { name: serverId, type: uuid, notNull: true, references: { table: servers, column: id, onDelete: CASCADE } }
+      - { name: tenantId, type: uuid, notNull: true, references: { table: tenants, column: id, onDelete: CASCADE } }
+      - { name: userId, type: uuid, references: { table: users, column: id, onDelete: SET NULL } }
+      - { name: action, type: string, notNull: true }
+      - { name: createdAt, type: datetime, notNull: true }
+    indexes:
+      - { columns: [serverId, createdAt] }
+      - { columns: [tenantId, createdAt] }
+
+  - name: server_metric_buckets
+    columns:
+      - { name: id, type: string, primaryKey: true }
+      - { name: serverId, type: uuid, notNull: true, references: { table: servers, column: id, onDelete: CASCADE } }
+      - { name: resolution, type: int, notNull: true }
+      - { name: at, type: bigint, notNull: true }
+      - { name: samples, type: int, notNull: true }
+      - { name: known, type: int, notNull: true }
+      - { name: online, type: int, notNull: true }
+      - { name: cpuSum, type: double, notNull: true }
+      - { name: cpuMax, type: double, notNull: true }
+      - { name: memorySum, type: double, notNull: true }
+      - { name: memoryMax, type: double, notNull: true }
+      - { name: diskSum, type: double, notNull: true }
+      - { name: diskMax, type: double, notNull: true }
+      - { name: rxBytes, type: double, notNull: true }
+      - { name: txBytes, type: double, notNull: true }
+      - { name: networkSeconds, type: double, notNull: true }
+      - { name: rxPeak, type: double, notNull: true }
+      - { name: txPeak, type: double, notNull: true }
+    indexes:
+      - { columns: [serverId, resolution, at] }
+      - { columns: [resolution, at] }
+
+  - name: server_analytics_cursors
+    columns:
+      - { name: serverId, type: uuid, primaryKey: true, references: { table: servers, column: id, onDelete: CASCADE } }
+      - { name: at, type: bigint, notNull: true }
+      - { name: nodeId, type: int }
+      - { name: state, type: string, notNull: true }
+      - { name: cpu, type: double }
+      - { name: memory, type: double }
+      - { name: disk, type: double }
+      - { name: rxTotal, type: double }
+      - { name: txTotal, type: double }
+      - { name: uptime, type: double }
+      - { name: periodId, type: uuid, notNull: true }
+
+  - name: server_state_periods
+    columns:
+      - { name: id, type: uuid, primaryKey: true }
+      - { name: serverId, type: uuid, notNull: true, references: { table: servers, column: id, onDelete: CASCADE } }
+      - { name: fromAt, type: bigint, notNull: true }
+      - { name: toAt, type: bigint }
+      - { name: state, type: string, notNull: true }
+    indexes:
+      - { columns: [serverId, fromAt] }
+      - { columns: [toAt] }
+  - name: wallet_reversals
+    columns:
+      - { name: originalId, type: uuid, primaryKey: true }
+      - { name: operationId, type: string, notNull: true }
+      - { name: actorId, type: uuid, notNull: true }
+      - { name: reason, type: text, notNull: true }
+      - { name: createdAt, type: datetime, notNull: true, default: now }
+
+  - name: referral_reviews
+    columns:
+      - { name: userId, type: uuid, primaryKey: true, references: { table: users, column: id, onDelete: CASCADE } }
+      - { name: decision, type: string, notNull: true }
+      - { name: reason, type: text, notNull: true }
+      - { name: actorId, type: uuid, notNull: true }
+      - { name: updatedAt, type: datetime, notNull: true }
+
+  - name: platform_controls
+    columns:
+      - { name: id, type: string, primaryKey: true }
+      - { name: feature, type: string, notNull: true }
+      - { name: scope, type: string, notNull: true }
+      - { name: paused, type: boolean, notNull: true }
+      - { name: message, type: string, notNull: true }
+      - { name: reason, type: text, notNull: true }
+      - { name: revision, type: string, notNull: true }
+      - { name: actorId, type: uuid, notNull: true }
+      - { name: updatedAt, type: datetime, notNull: true }
+    indexes:
+      - { columns: [feature, scope], unique: true }
+
+  - name: halloween_state
+    columns:
+      - { name: id, type: string, primaryKey: true }
+      - { name: revision, type: int, notNull: true, default: 0 }
+
+  - name: halloween_players
+    columns:
+      - { name: identityKey, type: string, primaryKey: true }
+      - { name: userId, type: string, notNull: true, unique: true }
+      - { name: completedAt, type: datetime }
+      - { name: rank, type: int }
+      - { name: rewardCents, type: int, notNull: true, default: 0 }
+      - { name: bonusCents, type: int, notNull: true, default: 0 }
+      - { name: rewardTenantId, type: string }
+    indexes:
+      - { columns: [rank], unique: true }
+
+  - name: halloween_pumpkins
+    columns:
+      - { name: id, type: string, primaryKey: true }
+      - { name: identityKey, type: string, notNull: true }
+      - { name: pumpkinId, type: string, notNull: true }
+      - { name: createdAt, type: datetime, notNull: true }
+    indexes:
+      - { columns: [identityKey, pumpkinId], unique: true }
+
+  - name: halloween_bonus_progress
+    columns:
+      - { name: id, type: string, primaryKey: true }
+      - { name: identityKey, type: string, notNull: true }
+      - { name: pumpkinId, type: string, notNull: true }
+      - { name: step, type: int, notNull: true, default: 0 }
+      - { name: updatedAt, type: datetime, notNull: true }
+      - { name: unlockedAt, type: datetime }
+      - { name: collectedAt, type: datetime }
+    indexes:
+      - { columns: [identityKey, pumpkinId], unique: true }
+
+  - name: halloween_round_players
+    columns:
+      - { name: id, type: string, primaryKey: true }
+      - { name: roundId, type: string, notNull: true }
+      - { name: identityKey, type: string, notNull: true }
+      - { name: userId, type: string, notNull: true }
+      - { name: stage, type: int, notNull: true, default: 0 }
+      - { name: updatedAt, type: datetime, notNull: true }
+      - { name: completedAt, type: datetime }
+      - { name: rank, type: int }
+      - { name: awardedCents, type: int, notNull: true, default: 0 }
+      - { name: rewardTenantId, type: string }
+    indexes:
+      - { columns: [roundId, identityKey], unique: true }
+      - { columns: [roundId, userId], unique: true }
+      - { columns: [roundId, rank], unique: true }
+
+  - name: team_subscriptions
+    columns:
+      - { name: tenantId, type: uuid, primaryKey: true, references: { table: tenants, column: id, onDelete: CASCADE } }
+      - { name: subscriptionId, type: string, unique: true }
+      - { name: status, type: string, notNull: true, default: 'inactive' }
+      - { name: paidUntil, type: datetime }
+      - { name: cancelAtPeriodEnd, type: boolean, notNull: true, default: 0 }
+      - { name: manualOverride, type: boolean, notNull: true, default: 0 }
+      - { name: checkoutSessionId, type: string }
+      - { name: updatedAt, type: datetime, notNull: true, default: now }
+
+  - name: location_access
+    columns:
+      - { name: locationId, type: int, primaryKey: true }
+      - { name: plusOnly, type: boolean, notNull: true, default: 0 }
+
+  - name: team_snapshot_pools
+    columns:
+      - { name: tenantId, type: uuid, primaryKey: true, references: { table: tenants, column: id, onDelete: CASCADE } }
+      - { name: slots, type: int, notNull: true, default: 3 }
+
+  - name: team_snapshots
+    columns:
+      - { name: id, type: uuid, primaryKey: true }
+      - { name: tenantId, type: uuid, notNull: true, references: { table: tenants, column: id, onDelete: CASCADE } }
+      - { name: serverId, type: uuid, references: { table: servers, column: id, onDelete: SET NULL } }
+      - { name: serverName, type: string, notNull: true }
+      - { name: name, type: string, notNull: true }
+      - { name: objectKey, type: string }
+      - { name: providerBackupId, type: string }
+      - { name: status, type: string, notNull: true, default: 'processing' }
+      - { name: sizeBytes, type: int, notNull: true, default: 0 }
+      - { name: checksum, type: string }
+      - { name: createdAt, type: datetime, notNull: true, default: now }
+      - { name: completedAt, type: datetime }
+    indexes:
+      - { columns: [tenantId, createdAt] }
+      - { columns: [providerBackupId], unique: true }
+
+  - name: plus_location_grace
+    columns:
+      - { name: tenantId, type: uuid, primaryKey: true, references: { table: tenants, column: id, onDelete: CASCADE } }
+      - { name: startedAt, type: datetime, notNull: true, default: now }
+      - { name: updatedAt, type: datetime, notNull: true, default: now }
+
+  # ---------------------------------------------------------------
+  #  Labs and cohorts (practice-hub)
+  # ---------------------------------------------------------------
+  - name: lab_templates
+    columns:
+      - { name: id, type: uuid, primaryKey: true }
+      - { name: tenantId, type: uuid, references: { table: tenants, column: id, onDelete: CASCADE } }
+      - { name: name, type: string, notNull: true }
+      - { name: descriptionMd, type: text }
+      - { name: eggId, type: int, notNull: true }
+      - { name: startupVariables, type: json }
+      - { name: memoryMb, type: int, notNull: true }
+      - { name: diskMb, type: int, notNull: true }
+      - { name: cpuPercent, type: int, notNull: true }
+      - { name: locationId, type: int }
+      - { name: initialSnapshotId, type: uuid }
+      - { name: initialFiles, type: json }
+      - { name: expiryDays, type: int, notNull: true, default: 30 }
+      - { name: isStarter, type: boolean, notNull: true, default: 0 }
+      - { name: isActive, type: boolean, notNull: true, default: 1 }
+      - { name: createdByUserId, type: uuid, references: { table: users, column: id, onDelete: SET NULL } }
+      - { name: createdAt, type: datetime, notNull: true, default: now }
+      - { name: updatedAt, type: datetime, notNull: true, default: now }
+    indexes:
+      - { columns: [tenantId, createdAt] }
+      - { columns: [isStarter] }
+
+  - name: lab_template_checks
+    columns:
+      - { name: id, type: uuid, primaryKey: true }
+      - { name: labTemplateId, type: uuid, notNull: true, references: { table: lab_templates, column: id, onDelete: CASCADE } }
+      - { name: label, type: string, notNull: true }
+      - { name: description, type: string }
+      - { name: sortOrder, type: int, notNull: true, default: 0 }
+      - { name: createdAt, type: datetime, notNull: true, default: now }
+    indexes:
+      - { columns: [labTemplateId, sortOrder] }
+
+  - name: cohorts
+    columns:
+      - { name: id, type: uuid, primaryKey: true }
+      - { name: tenantId, type: uuid, notNull: true, references: { table: tenants, column: id, onDelete: CASCADE } }
+      - { name: name, type: string, notNull: true }
+      - { name: labTemplateId, type: uuid, notNull: true, references: { table: lab_templates, column: id, onDelete: RESTRICT } }
+      - { name: budgetPocketId, type: uuid, references: { table: wallet_pockets, column: id, onDelete: SET NULL } }
+      - { name: joinCode, type: string, notNull: true, unique: true }
+      - { name: startsAt, type: datetime }
+      - { name: endsAt, type: datetime }
+      - { name: sessionWindows, type: json }
+      - { name: autoResetEnabled, type: boolean, notNull: true, default: 0 }
+      - { name: autoResetHourUtc, type: int, notNull: true, default: 3 }
+      - { name: autoDeleteExpired, type: boolean, notNull: true, default: 0 }
+      - { name: maxConcurrentLabs, type: int, notNull: true, default: 50 }
+      - { name: status, type: string, notNull: true, default: 'active' }
+      - { name: createdByUserId, type: uuid, references: { table: users, column: id, onDelete: SET NULL } }
+      - { name: createdAt, type: datetime, notNull: true, default: now }
+      - { name: updatedAt, type: datetime, notNull: true, default: now }
+    indexes:
+      - { columns: [tenantId, createdAt] }
+      - { columns: [joinCode], unique: true }
+
+  - name: cohort_members
+    columns:
+      - { name: cohortId, type: uuid, notNull: true, references: { table: cohorts, column: id, onDelete: CASCADE } }
+      - { name: userId, type: uuid, notNull: true, references: { table: users, column: id, onDelete: CASCADE } }
+      - { name: role, type: string, notNull: true, default: 'participant' }
+      - { name: status, type: string, notNull: true, default: 'invited' }
+      - { name: invitedByUserId, type: uuid, references: { table: users, column: id, onDelete: SET NULL } }
+      - { name: joinedAt, type: datetime }
+      - { name: createdAt, type: datetime, notNull: true, default: now }
+    indexes:
+      - { columns: [cohortId, userId], unique: true }
+      - { columns: [userId] }
+
+  - name: cohort_labs
+    columns:
+      - { name: id, type: uuid, primaryKey: true }
+      - { name: cohortId, type: uuid, notNull: true, references: { table: cohorts, column: id, onDelete: CASCADE } }
+      - { name: memberUserId, type: uuid, notNull: true, references: { table: users, column: id, onDelete: CASCADE } }
+      - { name: serverId, type: uuid, references: { table: servers, column: id, onDelete: SET NULL } }
+      - { name: status, type: string, notNull: true, default: 'pending' }
+      - { name: requestKey, type: string, notNull: true, unique: true }
+      - { name: lastError, type: text }
+      - { name: baselineSnapshotId, type: uuid }
+      - { name: expiresAt, type: datetime }
+      - { name: createdAt, type: datetime, notNull: true, default: now }
+      - { name: updatedAt, type: datetime, notNull: true, default: now }
+    indexes:
+      - { columns: [cohortId, status] }
+      - { columns: [memberUserId] }
+      - { columns: [serverId] }
+
+  - name: cohort_operations
+    columns:
+      - { name: id, type: string, primaryKey: true }
+      - { name: fingerprint, type: string, notNull: true, unique: true }
+      - { name: status, type: string, notNull: true }
+      - { name: result, type: json }
+      - { name: createdAt, type: datetime, notNull: true, default: now }
+      - { name: updatedAt, type: datetime, notNull: true, default: now }
+
+  - name: cohort_lab_resets
+    columns:
+      - { name: id, type: uuid, primaryKey: true }
+      - { name: cohortLabId, type: uuid, notNull: true, references: { table: cohort_labs, column: id, onDelete: CASCADE } }
+      - { name: resetDate, type: string, notNull: true }
+      - { name: actorUserId, type: uuid, references: { table: users, column: id, onDelete: SET NULL } }
+      - { name: status, type: string, notNull: true, default: 'pending' }
+      - { name: snapshotId, type: uuid }
+      - { name: createdAt, type: datetime, notNull: true, default: now }
+    indexes:
+      - { columns: [cohortLabId, resetDate], unique: true }
+
+  - name: cohort_check_progress
+    columns:
+      - { name: id, type: uuid, primaryKey: true }
+      - { name: cohortLabId, type: uuid, notNull: true, references: { table: cohort_labs, column: id, onDelete: CASCADE } }
+      - { name: checkId, type: uuid, notNull: true, references: { table: lab_template_checks, column: id, onDelete: CASCADE } }
+      - { name: status, type: string, notNull: true, default: 'pending' }
+      - { name: completedAt, type: datetime }
+      - { name: markedByUserId, type: uuid, references: { table: users, column: id, onDelete: SET NULL } }
+      - { name: updatedAt, type: datetime, notNull: true, default: now }
+    indexes:
+      - { columns: [cohortLabId, checkId], unique: true }

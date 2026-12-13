@@ -1,0 +1,42 @@
+{
+  "name": "heliactyl",
+  "version": "20.11.118",
+  "private": true,
+  "license": "LicenseRef-FOSL",
+  "author": "Altare, Inc.",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:server": "turbo run dev --filter=@heliactyl/server",
+    "dev:client": "turbo run dev --filter=@heliactyl/client",
+    "test": "turbo run test",
+    "test:live": "cd packages/server && bun run test:live",
+    "lint": "oxlint --deny-warnings .",
+    "lint:fix": "oxlint --fix .",
+    "fmt": "oxfmt .",
+    "fmt:check": "oxfmt --check .",
+    "typecheck": "turbo run typecheck",
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "test:server": "bun run --cwd packages/server test",
+    "test:mutation": "turbo run test:mutation",
+    "test:coverage": "turbo run test:coverage",
+    "check": "bun run fmt:check && bun run lint && bun run typecheck && bun run test && bun run build",
+    "start": "bun run --cwd packages/server start",
+    "release:patch": "bun scripts/release.ts patch"
+  },
+  "devDependencies": {
+    "oxfmt": "^0.74.0",
+    "oxlint": "^1.89.0",
+    "oxlint-tsgolint": "^7.0.2004",
+    "turbo": "^2.11.10",
+    "typescript": "^7.0.2"
+  },
+  "engines": {
+    "bun": ">=1.4.3",
+    "node": ">=22.18.0"
+  },
+  "packageManager": "bun@1.4.3",
+  "codename": "Copper Point"
+}

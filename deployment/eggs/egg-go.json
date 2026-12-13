@@ -1,0 +1,42 @@
+{
+  "_comment": "DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY PTERODACTYL PANEL - PTERODACTYL.IO",
+  "meta": {
+    "version": "PTDL_v2",
+    "update_url": null
+  },
+  "exported_at": "2022-07-25T14:20:37-04:00",
+  "name": "Go",
+  "author": "support@altare.gg",
+  "description": "Run Go applications with Go 1.25. Upload your project, including go.mod, through Files or SFTP. Set Go entry to a package directory or a .go file.",
+  "features": null,
+  "docker_images": {
+    "Go 1.25": "ghcr.io/ptero-eggs/yolks:go_1.25"
+  },
+  "file_denylist": [],
+  "startup": "go run {{GO_ENTRY}}",
+  "config": {
+    "files": "{}",
+    "startup": "{\"done\": \"Altare Go application ready\"}",
+    "logs": "{}",
+    "stop": "^C"
+  },
+  "scripts": {
+    "installation": {
+      "container": "alpine:3.22",
+      "entrypoint": "sh",
+      "script": "#!/bin/ash\nset -eu\nmkdir -p /mnt/server\ncd /mnt/server\n# Preserve uploaded applications during reinstalls.\nif [ ! -f go.mod ] && [ -z \"$(find . -maxdepth 1 -name '*.go' -print -quit)\" ]; then\ncat > go.mod <<'MODULE'\nmodule altare-app\n\ngo 1.25.0\nMODULE\ncat > main.go <<'SOURCE'\npackage main\n\nimport (\n    \"fmt\"\n    \"os\"\n    \"os/signal\"\n    \"syscall\"\n)\n\nfunc main() {\n    fmt.Println(\"Altare Go application ready\")\n    stop := make(chan os.Signal, 1)\n    signal.Notify(stop, os.Interrupt, syscall.SIGTERM)\n    <-stop\n}\nSOURCE\nfi\n"
+    }
+  },
+  "variables": [
+    {
+      "name": "Go entry",
+      "description": "Package directory (for example . or ./cmd/server) or .go file to run. Dependencies are resolved from go.mod.",
+      "env_variable": "GO_ENTRY",
+      "default_value": ".",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "required|string|max:255",
+      "field_type": "text"
+    }
+  ]
+}

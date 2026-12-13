@@ -1,0 +1,11 @@
+[Unit]
+Description=Weekly Wings backup retention and verification
+
+[Timer]
+OnCalendar=Sun *-*-* 04:30:00 UTC
+Persistent=true
+RandomizedDelaySec=10m
+Unit=altare-node-backup-maintenance.service
+
+[Install]
+WantedBy=timers.target

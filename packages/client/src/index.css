@@ -1,0 +1,886 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-brand: var(--color-orange-600);
+  --color-brand-hover: var(--color-orange-700);
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --font-heading: 'Inter', system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  --focus-ring-color: 10 10 10; /* neutral-950 */
+}
+
+.dark {
+  color-scheme: dark;
+  --focus-ring-color: 245 245 245; /* neutral-100 */
+}
+
+/* Two-tone focus ring: a crisp inner edge plus a softer translucent halo, no gap.
+   Driven by --focus-ring-color so it adapts to light/dark and error states. */
+@utility focus-ring {
+  &:focus-visible {
+    outline: none;
+    box-shadow:
+      0 0 0 1.5px rgb(var(--focus-ring-color) / 0.9),
+      0 0 0 4.5px rgb(var(--focus-ring-color) / 0.14);
+  }
+}
+
+@utility focus-ring-danger {
+  --focus-ring-color: 220 38 38; /* red-600 */
+}
+
+html {
+  font-family: 'Inter', system-ui, sans-serif;
+  letter-spacing: -0.1px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: 'Inter', system-ui, sans-serif;
+  letter-spacing: -0.025em;
+}
+
+/* App theme base */
+html,
+body,
+#root {
+  height: 100%;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Form element normalization */
+input,
+select,
+textarea,
+button {
+  font-family: inherit;
+}
+
+/* Dropdown blur-shift animation for nested panels */
+@keyframes blur-shift {
+  0% {
+    opacity: 1;
+    transform: translateX(0);
+    filter: blur(0);
+  }
+  49% {
+    opacity: 0.5;
+    transform: translateX(6px);
+    filter: blur(2px);
+  }
+  50% {
+    opacity: 0.5;
+    transform: translateX(-6px);
+    filter: blur(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+    filter: blur(0);
+  }
+}
+
+/* Modal animations */
+@keyframes side-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes side-sheet-out {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+    filter: blur(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(28px);
+    filter: blur(8px);
+  }
+}
+
+@keyframes side-sheet-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes side-sheet-backdrop-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.side-sheet-panel[data-state='open'] {
+  animation: modal-in 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.side-sheet-panel[data-state='closed'] {
+  animation: side-sheet-out 240ms ease-in both;
+}
+.side-sheet-backdrop[data-state='open'],
+.side-sheet-blur[data-state='open'] {
+  animation: side-sheet-backdrop-in 320ms ease-out both;
+}
+.side-sheet-backdrop[data-state='closed'],
+.side-sheet-blur[data-state='closed'] {
+  animation: side-sheet-backdrop-out 240ms ease-in both;
+}
+
+.side-sheet-backdrop {
+  background: rgb(10 10 10 / 0.12);
+}
+.dark .side-sheet-backdrop {
+  background: rgb(0 0 0 / 0.38);
+}
+.side-sheet-blur {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.side-sheet-blur-near {
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  mask-image: linear-gradient(to right, transparent 8%, black 72%);
+  -webkit-mask-image: linear-gradient(to right, transparent 8%, black 72%);
+}
+.side-sheet-blur-mid {
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  mask-image: linear-gradient(to right, transparent 32%, black 88%);
+  -webkit-mask-image: linear-gradient(to right, transparent 32%, black 88%);
+}
+.side-sheet-blur-far {
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  mask-image: linear-gradient(to right, transparent 58%, black 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 58%, black 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .side-sheet-panel[data-state],
+  .side-sheet-backdrop[data-state],
+  .side-sheet-blur[data-state] {
+    animation-duration: 0.01ms;
+  }
+}
+
+@keyframes modal-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes modal-out {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+@keyframes backdrop-in {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes backdrop-out {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Dropdown animations */
+@keyframes dropdown-in {
+  0% {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes dropdown-out {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-2px) scale(0.99);
+  }
+}
+
+/* Drawer slide animations */
+@keyframes drawer-in {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes drawer-out {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+/* Tooltip animations */
+@keyframes tooltip-in {
+  0% {
+    opacity: 0;
+    transform: var(--tooltip-transform) scale(0.95);
+    filter: blur(1px);
+  }
+  100% {
+    opacity: 1;
+    transform: var(--tooltip-transform) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes tooltip-out {
+  0% {
+    opacity: 1;
+    transform: var(--tooltip-transform) scale(1);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 0;
+    transform: var(--tooltip-transform) scale(0.95);
+    filter: blur(1px);
+  }
+}
+
+/* Nav item entrance animation */
+@keyframes nav-item-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-nav-item {
+  animation: nav-item-enter 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-blur-shift {
+  animation: blur-shift 220ms ease;
+}
+.animate-unblur {
+  animation: none;
+}
+.animate-modal-in {
+  animation: modal-in 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.animate-modal-out {
+  animation: modal-out 130ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+.animate-backdrop-in {
+  animation: backdrop-in 200ms ease-out;
+}
+.animate-backdrop-out {
+  animation: backdrop-out 150ms ease-in;
+}
+.animate-dropdown-in {
+  animation: dropdown-in 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.animate-dropdown-out {
+  animation: dropdown-out 100ms cubic-bezier(0.4, 0, 1, 1);
+}
+.animate-drawer-in {
+  animation: drawer-in 250ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.animate-drawer-out {
+  animation: drawer-out 200ms cubic-bezier(0.4, 0, 1, 1);
+}
+.animate-tooltip-in {
+  animation: tooltip-in 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.animate-tooltip-out {
+  animation: tooltip-out 150ms cubic-bezier(0.4, 0, 1, 1);
+}
+
+/* Hide scrollbar while keeping element scrollable */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Fade and slide animations for modals */
+@keyframes fade-in {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-in-from-bottom-2 {
+  0% {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-in-from-top-2 {
+  0% {
+    transform: translateY(-8px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-in {
+  animation: fade-in 200ms ease-out;
+}
+.fade-in {
+  animation: fade-in 200ms ease-out;
+}
+.slide-in-from-bottom-2 {
+  animation: slide-in-from-bottom-2 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.slide-in-from-top-2 {
+  animation: slide-in-from-top-2 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Team selector — glass panel colours (same base as navbar, elevated) */
+:root {
+  --team-panel-bg: rgba(255, 255, 255, 0.88);
+  --team-panel-border: rgba(0, 0, 0, 0.08);
+  --team-panel-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+.dark {
+  --team-panel-bg: rgba(28, 28, 28, 0.92);
+  --team-panel-border: rgba(255, 255, 255, 0.09);
+  --team-panel-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Logo hover shimmer (top-left to bottom-right) — works for black or white logos */
+@keyframes logo-shimmer-move {
+  0% {
+    background-position: 100% 100%;
+  }
+  100% {
+    background-position: 0% 0%;
+  }
+}
+
+.logo-shimmer {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  line-height: 0; /* remove inline-gap around images */
+}
+
+.logo-shimmer > img {
+  display: block;
+}
+
+.logo-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 99;
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0) 40%, rgba(255, 255, 255, 0.45) 50%, rgba(0, 0, 0, 0) 60%);
+  background-size: 250% 250%;
+  background-position: 100% 100%;
+  opacity: 0;
+  pointer-events: none;
+  mix-blend-mode: normal;
+  /* Clip shimmer to logo shape (requires setting --logo-url on the element) */
+  -webkit-mask-image: var(--logo-url);
+  mask-image: var(--logo-url);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: 0 0;
+  mask-position: 0 0;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  will-change: background-position, opacity;
+}
+
+.dark .logo-shimmer::after {
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0.85) 50%, rgba(0, 0, 0, 0) 70%);
+  mix-blend-mode: normal;
+}
+
+.logo-shimmer:hover::after {
+  opacity: 1;
+  animation: logo-shimmer-move 1.1s ease-out forwards;
+}
+
+.dark .logo-shimmer:hover::after {
+  opacity: 0;
+  animation: none;
+}
+
+/* Greeting placeholder shimmer */
+@keyframes placeholder-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.shimmer-bar {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-neutral-200);
+  border-radius: 0.5rem;
+}
+
+.dark .shimmer-bar {
+  background-color: var(--color-neutral-800);
+}
+
+.shimmer-bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.6), transparent);
+  animation: placeholder-shimmer 1.2s ease-in-out infinite;
+}
+
+.dark .shimmer-bar::after {
+  background-image: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.08), transparent);
+}
+
+.shimmer-sweep {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.shimmer-sweep::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(115deg, transparent 10%, rgb(255 255 255 / 0.65) 50%, transparent 90%);
+  animation: placeholder-shimmer 1.2s ease-in-out infinite;
+}
+
+.dark .shimmer-sweep::after {
+  background-image: linear-gradient(115deg, transparent 10%, rgb(255 255 255 / 0.15) 50%, transparent 90%);
+}
+
+@media (min-width: 768px) {
+  .app-footer {
+    position: fixed;
+    inset: auto 0 0;
+    --footer-surface: 255 255 255;
+  }
+
+  .dark .app-footer {
+    --footer-surface: 10 10 10;
+  }
+
+  .footer-haze {
+    position: absolute;
+    inset: -40px 0 0;
+    background: linear-gradient(
+      to top,
+      rgb(var(--footer-surface) / 0.94),
+      rgb(var(--footer-surface) / 0.65) 45%,
+      transparent
+    );
+  }
+
+  .footer-haze > span {
+    position: absolute;
+    inset: 0;
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+    -webkit-mask-image: linear-gradient(to bottom, transparent, black 70%);
+    mask-image: linear-gradient(to bottom, transparent, black 70%);
+  }
+
+  .footer-haze > span:nth-child(2) {
+    top: 30%;
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+  }
+
+  .footer-haze > span:nth-child(3) {
+    top: 60%;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+}
+
+/* Quiet, theme-aware scrollbars across pages, sheets, editors and menus. */
+:root {
+  --scroll-thumb: #b8b8b8;
+  --scroll-thumb-hover: #909090;
+}
+.dark {
+  --scroll-thumb: #505050;
+  --scroll-thumb-hover: #707070;
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scroll-thumb) transparent;
+}
+html {
+  scrollbar-gutter: stable;
+}
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scroll-thumb);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scroll-thumb-hover);
+}
+
+.dropdown-scroll {
+  position: relative;
+  min-height: 0;
+}
+.dropdown-scroll-viewport {
+  max-height: inherit;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: 36px;
+}
+.dropdown-scroll-hint {
+  position: absolute;
+  inset-inline: 0;
+  z-index: 1;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #737373;
+  cursor: pointer;
+  border: 0;
+  --menu-surface: 255 255 255;
+  background: linear-gradient(to bottom, transparent, rgb(var(--menu-surface) / 0.96) 85%);
+}
+.dark .dropdown-scroll-hint {
+  --menu-surface: 38 38 38;
+  color: #a3a3a3;
+}
+.dropdown-scroll-hint::before,
+.dropdown-scroll-hint::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  mask-image: linear-gradient(to bottom, transparent, black);
+}
+.dropdown-scroll-hint::after {
+  top: 45%;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+.dropdown-scroll-hint[data-direction='down'] {
+  bottom: 0;
+}
+.dropdown-scroll-hint[data-direction='up'] {
+  top: 0;
+  transform: rotate(180deg);
+}
+.dropdown-scroll-hint:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-modal-in,
+  .animate-modal-out {
+    animation-duration: 0.01ms;
+  }
+}
+
+.dark .bg-neutral-900 .dropdown-scroll-hint {
+  --menu-surface: 23 23 23;
+}
+
+.footer-content {
+  max-width: 80rem;
+}
+.navbar-identity {
+  padding-inline: 0.75rem;
+}
+@media (min-width: 640px) {
+  .navbar-identity {
+    padding-inline: var(--nav-padding);
+  }
+}
+@media (min-width: 768px) {
+  .footer-content {
+    padding-inline: 2rem;
+    transition:
+      max-width 380ms cubic-bezier(0.16, 1, 0.3, 1),
+      padding 380ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .footer-content[data-sidebar='true'] {
+    max-width: 100%;
+    padding-inline: 1rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .footer-content {
+    transition: none;
+  }
+}
+
+.morph-popover {
+  transition:
+    width 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    height 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    background 200ms;
+}
+[data-morph-popover][data-open='true'] {
+  z-index: 60;
+}
+.morph-popover-content {
+  transition: opacity 140ms;
+}
+[data-morph-popover][data-open='false'] .morph-popover-content {
+  opacity: 0;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .morph-popover,
+  .morph-popover-content {
+    transition: none;
+  }
+}
+
+.morph-popover-trigger {
+  transition: opacity 90ms ease;
+}
+[data-morph-popover][data-open='true'] .morph-popover-trigger {
+  opacity: 0;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .morph-popover-trigger {
+    transition: none;
+  }
+}
+
+.credit-morph-balance {
+  transition:
+    left 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    top 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    font-size 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    line-height 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    font-weight 280ms,
+    letter-spacing 280ms,
+    color 200ms;
+}
+.credit-morph-suffix {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  max-width: 6em;
+  white-space: pre;
+  transition:
+    max-width 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 200ms;
+}
+@media (max-width: 639px) {
+  [data-morph-popover][data-open='false'] .credit-morph-suffix {
+    max-width: 0;
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .credit-morph-balance,
+  .credit-morph-suffix {
+    transition: none;
+  }
+}
+
+/* Form controls rendered inside a card get a distinct surface so they don't blend into the card. */
+[data-card] .ui-input,
+[data-card] .ui-select {
+  background-color: #f5f5f5;
+}
+.dark [data-card] .ui-input,
+.dark [data-card] .ui-select {
+  background-color: #404040;
+}
+
+/* One loading surface for every dashboard page and card. */
+.dark [data-card] .skeleton {
+  background-color: #404040;
+}
+@media (prefers-reduced-motion: reduce) {
+  .shimmer-bar::after {
+    animation: none;
+    display: none;
+  }
+}
+
+/* Keep each sidebar below the measured navbar; leave room for the pinned footer. */
+.app-sidebar {
+  position: sticky;
+  top: calc(var(--app-navbar-height, 6.125rem) + 0.5rem);
+}
+@media (min-width: 48rem) {
+  .app-sidebar {
+    height: calc(100dvh - var(--app-navbar-height, 6.125rem) - 5.5rem);
+    overscroll-behavior: contain;
+  }
+}
+@media (min-width: 64rem) {
+  .app-sidebar {
+    height: calc(100dvh - var(--app-navbar-height, 6.125rem) - 4rem);
+  }
+}
+
+/* A restrained seasonal layer; hiding it never affects event progress. */
+.halloween-event-button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    135deg,
+    transparent 0 5px,
+    color-mix(in srgb, currentColor 8%, transparent) 5px 6px
+  );
+}
+.halloween-event-button::after {
+  content: '';
+  position: absolute;
+  inset: -100%;
+  pointer-events: none;
+  background: linear-gradient(
+    125deg,
+    transparent 42%,
+    color-mix(in srgb, currentColor 13%, transparent) 50%,
+    transparent 58%
+  );
+  animation: halloween-shimmer 7s ease-in-out infinite;
+}
+@keyframes halloween-shimmer {
+  0%,
+  35% {
+    transform: translateX(-55%);
+  }
+  75%,
+  100% {
+    transform: translateX(55%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .halloween-event-button::after {
+    animation: none;
+  }
+}
+
+.halloween-nav-tab-shimmer {
+  color: var(--color-brand);
+}
+.halloween-nav-tab-shimmer:hover {
+  animation: halloween-tab-shimmer 1.4s ease-in-out infinite;
+}
+@keyframes halloween-tab-shimmer {
+  0%,
+  100% {
+    color: var(--color-brand);
+  }
+  50% {
+    color: color-mix(in srgb, var(--color-brand) 45%, white);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .halloween-nav-tab-shimmer:hover {
+    animation: none;
+  }
+}
+
+.halloween-sale-banner {
+  background-image: linear-gradient(
+    115deg,
+    color-mix(in srgb, var(--color-brand) 6%, transparent) 0%,
+    color-mix(in srgb, var(--color-brand) 12%, transparent) 45%,
+    color-mix(in srgb, var(--color-brand) 6%, transparent) 100%
+  );
+}

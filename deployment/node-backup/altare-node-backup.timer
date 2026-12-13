@@ -1,0 +1,11 @@
+[Unit]
+Description=Hourly Wings server backup
+
+[Timer]
+OnCalendar=hourly
+Persistent=true
+RandomizedDelaySec=5m
+Unit=altare-node-backup.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,16 @@
+[Unit]
+Description=Back up Wings server volumes to offsite storage
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+Environment=GOMAXPROCS=2
+ExecStart=/usr/local/sbin/altare-node-backup backup
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7
+NoNewPrivileges=true
+ProtectSystem=full
+PrivateTmp=true

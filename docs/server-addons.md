@@ -1,0 +1,21 @@
+# Minecraft plugins and mods
+
+The server sidebar adds a Minecraft section when the configured egg identifies Paper/Purpur/Spigot/Bukkit (Plugins) or Fabric/Forge/NeoForge (Mods). Vanilla, Bedrock, proxies and unrelated eggs do not display it. All add-on endpoints require `servers:files` permission scoped to the requested tenant and server.
+
+## Catalog and compatibility
+
+The directory uses the public Modrinth v2 API with a descriptive User-Agent, bounded pagination and a two-minute metadata cache. Search supports text, categories and sorting. Version selection is filtered by game version and compatible loaders. Paper and Purpur may use Paper, Spigot and Bukkit builds; Spigot may use Spigot and Bukkit builds. Mod loaders must match exactly. Client-only projects are rejected during installation.
+
+Unchanged startup values (current equals the egg default), missing values and `latest` use Minecraft **26.3**. Explicitly selected numeric versions are preserved. Pterodactyl has no edit-history flag here, so reverting a value to its default counts as unchanged. For other unknown settings, Paper's `version_history.json` or recent modded server startup logs are inspected. If these cannot establish a version, the user explicitly selects the installed Minecraft version. Manual selections are saved per server and reused after reloads. They are invalidated when its egg or relevant version/loader startup values change. This selection only controls catalog compatibility and does not change server software. Compatibility reflects author metadata and cannot guarantee runtime compatibility with every other installed project.
+
+Installed JARs are matched by SHA-512 through Modrinth's bulk hash endpoint; filenames are not used as identities. Unmatched files remain visible and are managed in Files. Scans stream hashes, exclude symlinks, cap individual files at 128 MiB, cap a cold scan at 512 MiB and support up to 500 JARs. Fingerprints are cached for 60 seconds by node, UUID, path, size and modification time. A partial scan prevents mutations; failures are never presented as a successful empty inventory.
+
+## Changes and recovery
+
+Changes are allowed while the server is running, but not while it is installing, transferring, or suspended. After a successful install, version switch or uninstall, the dashboard offers an optional restart through the existing power API; users without power permission are prompted to ask a team member. A per-server lock serializes add-on scans and changes in the serving process. Required dependencies are resolved recursively (up to 20 projects), pinned requirements and declared incompatibilities are checked, and the complete version plan is reviewed before installation. Confirmation binds to those exact version IDs; a changed plan requires another review. Optional and embedded dependencies are not installed automatically.
+
+Downloads are restricted to catalog-provided HTTPS `cdn.modrinth.com` URLs, with redirects disabled. Individual and combined download sizes are bounded. Every downloaded JAR is checked against its published size and SHA-512; the node's staged copy is checked again. No arbitrary download URL or server path is accepted from the browser. Node credentials remain on the backend.
+
+New files are staged under a unique `.altare-addons-*` directory outside the loader directory. The lifecycle state is checked again, original JAR hashes are rechecked, filename collisions are rejected, and only then are files renamed into place. If publication fails, installed JARs are restored. A node disconnect during recovery returns the recovery directory rather than claiming success. Old JARs are retained there for recovery; these consume disk until the user removes them in Files. Configuration directories are never removed. An uninstall moves the recognized JAR into recovery and blocks removal when a recognized installed project declares a required dependency on it.
+
+The lock covers this manager, not independent SFTP/file actions or external panel power controls. Revalidation detects changed original files and unexpected destination names before publication. Users should avoid other file changes during an operation. Running servers load changed add-ons on their next restart. The manager does not perform hot reloads or restart the server without the user choosing to do so.

@@ -1,0 +1,22 @@
+{
+  "name": "@heliactyl/types",
+  "version": "20.11.118",
+  "private": true,
+  "license": "LicenseRef-FOSL",
+  "author": "Altare, Inc.",
+  "type": "module",
+  "main": "index.ts",
+  "types": "index.ts",
+  "exports": {
+    ".": "./index.ts",
+    "./console": "./console.ts",
+    "./analytics": "./analytics.ts",
+    "./addons": "./addons.ts",
+    "./software": "./software.ts",
+    "./halloween": "./halloween.ts",
+    "./admin-halloween": "./admin-halloween.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  }
+}

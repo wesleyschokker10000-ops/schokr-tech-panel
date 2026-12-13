@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Base window theme. The visible UI is rendered entirely by Compose
+         (see ui/theme); this just controls the pre-Compose window frame so
+         there is no white flash before the dark-first Compose theme draws. -->
+    <style name="Theme.AltareConsole" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/altare_window_bg</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+    </style>
+</resources>

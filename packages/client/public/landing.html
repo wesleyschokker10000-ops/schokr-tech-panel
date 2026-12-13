@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Praktijk-Hub ICT — oefenomgevingen voor ICT-onderwijs en -training</title>
+    <meta
+      name="description"
+      content="Geef deelnemers een eigen, veilige en resetbare oefenserver. Zie wie vastloopt, zet alles met één klik terug en betaal alleen voor wat je gebruikt."
+    />
+    <style>
+      :root {
+        --ink: #0f172a;
+        --muted: #475569;
+        --line: #e2e8f0;
+        --brand: #0f766e;
+        --brand-dark: #115e59;
+        --bg: #f8fafc;
+        --card: #ffffff;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        font-family:
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          'Segoe UI',
+          Roboto,
+          Helvetica,
+          Arial,
+          sans-serif;
+        color: var(--ink);
+        background: var(--bg);
+        line-height: 1.6;
+      }
+      a {
+        color: inherit;
+      }
+      .wrap {
+        width: min(1120px, calc(100% - 2.5rem));
+        margin: 0 auto;
+      }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: rgba(248, 250, 252, 0.88);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        gap: 1.25rem;
+        padding: 0.85rem 0;
+      }
+      .brand {
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        font-size: 1.05rem;
+        text-decoration: none;
+      }
+      .nav nav {
+        display: none;
+        gap: 1.25rem;
+        margin-left: auto;
+        font-size: 0.92rem;
+        color: var(--muted);
+      }
+      .nav nav a {
+        text-decoration: none;
+      }
+      .nav nav a:hover {
+        color: var(--ink);
+      }
+      .actions {
+        margin-left: auto;
+        display: flex;
+        gap: 0.6rem;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.62rem 1.05rem;
+        border-radius: 0.55rem;
+        font-weight: 600;
+        font-size: 0.92rem;
+        text-decoration: none;
+        border: 1px solid transparent;
+        transition:
+          transform 0.15s ease,
+          background 0.15s ease;
+      }
+      .btn:hover {
+        transform: translateY(-1px);
+      }
+      .btn-primary {
+        background: var(--brand);
+        color: #fff;
+      }
+      .btn-primary:hover {
+        background: var(--brand-dark);
+      }
+      .btn-ghost {
+        border-color: var(--line);
+        background: #fff;
+      }
+      .hero {
+        padding: 4.5rem 0 3.5rem;
+        display: grid;
+        gap: 2.5rem;
+      }
+      .eyebrow {
+        display: inline-block;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--brand-dark);
+        background: #ccfbf1;
+        padding: 0.3rem 0.6rem;
+        border-radius: 999px;
+      }
+      h1 {
+        font-size: clamp(2.1rem, 5vw, 3.4rem);
+        line-height: 1.08;
+        letter-spacing: -0.035em;
+        margin: 1rem 0;
+      }
+      .lead {
+        font-size: 1.1rem;
+        color: var(--muted);
+        max-width: 44rem;
+      }
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-top: 1.6rem;
+      }
+      .note {
+        margin-top: 0.9rem;
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+      .panel {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 1rem;
+        padding: 1.4rem;
+        box-shadow: 0 20px 40px -30px rgba(15, 23, 42, 0.35);
+      }
+      .panel h3 {
+        margin: 0 0 0.6rem;
+        font-size: 0.95rem;
+      }
+      .steps {
+        display: grid;
+        gap: 0.75rem;
+      }
+      .step {
+        display: grid;
+        grid-template-columns: 1.75rem 1fr;
+        gap: 0.7rem;
+        align-items: start;
+      }
+      .step span:first-child {
+        display: grid;
+        place-items: center;
+        width: 1.75rem;
+        height: 1.75rem;
+        border-radius: 999px;
+        background: #ccfbf1;
+        color: var(--brand-dark);
+        font-weight: 700;
+        font-size: 0.8rem;
+      }
+      .step p {
+        margin: 0;
+        font-size: 0.9rem;
+        color: var(--muted);
+      }
+      section {
+        padding: 3.2rem 0;
+      }
+      h2 {
+        font-size: clamp(1.5rem, 3vw, 2rem);
+        letter-spacing: -0.025em;
+        margin: 0 0 0.6rem;
+      }
+      .section-lead {
+        color: var(--muted);
+        max-width: 46rem;
+        margin: 0 0 1.8rem;
+      }
+      .grid {
+        display: grid;
+        gap: 1rem;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 0.9rem;
+        padding: 1.2rem;
+      }
+      .card h3 {
+        margin: 0 0 0.35rem;
+        font-size: 1rem;
+      }
+      .card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+      ul.checks {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 0.55rem;
+      }
+      ul.checks li {
+        display: grid;
+        grid-template-columns: 1.2rem 1fr;
+        gap: 0.5rem;
+        font-size: 0.94rem;
+        color: var(--muted);
+      }
+      ul.checks li::before {
+        content: '✓';
+        color: var(--brand);
+        font-weight: 700;
+      }
+      .band {
+        background: var(--ink);
+        color: #f8fafc;
+      }
+      .band .section-lead {
+        color: #cbd5e1;
+      }
+      .band .card {
+        background: #1e293b;
+        border-color: #334155;
+      }
+      .band .card p {
+        color: #cbd5e1;
+      }
+      .cta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-top: 1.4rem;
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        padding: 2rem 0;
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+      footer .wrap {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem 1.5rem;
+        align-items: center;
+      }
+      footer a {
+        text-decoration: none;
+      }
+      @media (min-width: 760px) {
+        .hero {
+          grid-template-columns: 1.35fr 0.9fr;
+          align-items: start;
+        }
+        .nav nav {
+          display: flex;
+        }
+        .grid.three {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .grid.two {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap nav">
+        <a class="brand" href="/landing.html">Praktijk-Hub ICT</a>
+        <nav aria-label="Hoofdnavigatie">
+          <a href="#doelgroepen">Voor wie</a>
+          <a href="#werking">Hoe het werkt</a>
+          <a href="#functies">Functies</a>
+          <a href="#start">Start</a>
+        </nav>
+        <div class="actions">
+          <a class="btn btn-ghost" href="/login">Inloggen</a>
+          <a class="btn btn-primary" href="/register">Gratis starten</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="wrap hero">
+        <div>
+          <span class="eyebrow">Oefenen in de praktijk</span>
+          <h1>Geef 5 of 500 mensen binnen 2 minuten een eigen oefenomgeving.</h1>
+          <p class="lead">
+            Praktijk-Hub ICT is een white-label platform voor ICT-onderwijs en -training. Elke deelnemer krijgt een
+            eigen, veilige en resetbare server om Linux, webhosting, Node.js, Python, Go, databases, netwerken en
+            security in de praktijk te leren. Jij ziet wie vastloopt, zet alles met één klik terug en betaalt alleen
+            voor wat je gebruikt.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="/register">Maak je eerste lab</a>
+            <a class="btn btn-ghost" href="#werking">Bekijk hoe het werkt</a>
+          </div>
+          <p class="note">14 dagen gratis proberen zonder creditcard. Geen creditcard nodig om te beginnen.</p>
+        </div>
+        <aside class="panel" aria-label="Drie stappen">
+          <h3>Je eerste lab in 3 stappen</h3>
+          <div class="steps">
+            <div class="step">
+              <span>1</span>
+              <p>Kies een lab-template: Linux-shell, Node.js, Python, Go of een statische website.</p>
+            </div>
+            <div class="step">
+              <span>2</span>
+              <p>Nodig deelnemers uit met een link of deelnamecode. Zij krijgen automatisch een eigen server.</p>
+            </div>
+            <div class="step">
+              <span>3</span>
+              <p>Volg de voortgang, kijk mee en reset individueel of iedereen tegelijk.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <section id="doelgroepen">
+        <div class="wrap">
+          <h2>Voor wie</h2>
+          <p class="section-lead">
+            Niet alleen scholen. Iedereen die mensen praktisch ICT wil laten oefenen in een veilige omgeving.
+          </p>
+          <div class="grid three">
+            <div class="card">
+              <h3>Onderwijs en opleiders</h3>
+              <p>MBO, HBO, universiteit, bootcamps en cursusmakers die per cohort een lab en budget beheren.</p>
+            </div>
+            <div class="card">
+              <h3>Bedrijven</h3>
+              <p>Onboarding, interne trainingen en een sandbox voor stagiairs en junioren.</p>
+            </div>
+            <div class="card">
+              <h3>Trainers en communities</h3>
+              <p>Zelfstandige trainers, mentors, hackathons, meetups en Discord-servers.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="werking" class="band">
+        <div class="wrap">
+          <h2>Hoe het werkt</h2>
+          <p class="section-lead">
+            Eén werkruimte per klant of organisatie. Daarbinnen maak je cohorten: een groep deelnemers met een lab, een
+            budget en een start- en einddatum.
+          </p>
+          <div class="grid three">
+            <div class="card">
+              <h3>Uitrollen</h3>
+              <p>
+                Eén server per deelnemer via de bestaande create-flow. Idempotent, met voortgang en fouten per deelnemer
+                die je opnieuw kunt proberen.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Resetten</h3>
+              <p>
+                Zet een deelnemer of het hele cohort terug naar de beginstaat via snapshots, plus optioneel een
+                nachtelijke auto-reset.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Beheersen</h3>
+              <p>
+                Servers stoppen buiten sessietijden, verwijderen na de vervaldatum en een maximum aan gelijktijdige labs
+                per werkruimte.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="functies">
+        <div class="wrap">
+          <h2>Wat je krijgt</h2>
+          <p class="section-lead">Alles wat je nodig hebt om praktijkonderwijs te geven en te beoordelen.</p>
+          <div class="grid two">
+            <div class="card">
+              <h3>Trainer-dashboard</h3>
+              <p>Serverstatus, laatste activiteit, CPU en RAM, en wie vastloopt door stilte, crash of install-fout.</p>
+            </div>
+            <div class="card">
+              <h3>Meekijken zonder schrijven</h3>
+              <p>Trainer en beoordelaar lezen console en bestanden mee. Elke meekijk-actie komt in het auditlog.</p>
+            </div>
+            <div class="card">
+              <h3>Opdrachtchecklist</h3>
+              <p>Voortgang per lab, met export naar CSV of PDF als bewijs voor certificering.</p>
+            </div>
+            <div class="card">
+              <h3>Veilig en gescheiden</h3>
+              <p>Een deelnemer ziet nooit andermans servers, bestanden of console. Getest op rechten, niet beloofd.</p>
+            </div>
+          </div>
+          <div class="panel" style="margin-top: 1.2rem">
+            <h3>Standaard aanwezig</h3>
+            <ul class="checks">
+              <li>Eigen console, bestandsbeheer, back-ups en snapshots per server</li>
+              <li>Werkruimtes met rollen: eigenaar, beheerder, trainer, deelnemer en beoordelaar</li>
+              <li>Budget per cohort via de bestaande portemonnee</li>
+              <li>Facturatie per werkruimte met btw-nummer en factuurgegevens</li>
+              <li>Nederlands en Engels, met meer talen beschikbaar</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="start">
+        <div class="wrap">
+          <h2>Begin met je eerste cohort</h2>
+          <p class="section-lead">
+            Maak een werkruimte, kies een lab en nodig deelnemers uit. Je kunt de volledige flow doorlopen met een echt
+            Pterodactyl-paneel en Stripe in testmodus.
+          </p>
+          <div class="cta">
+            <a class="btn btn-primary" href="/register">Gratis starten</a>
+            <a class="btn btn-ghost" href="/login">Ik heb al een account</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <span>© 2026 Praktijk-Hub ICT. Powered by Heliactyl Next.</span>
+        <a href="/landing.html">Overzicht</a>
+        <a href="/login">Inloggen</a>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <!-- Do not back up the auth token / session preferences. -->
+    <exclude domain="file" path="datastore/altare_settings.preferences_pb" />
+</full-backup-content>
